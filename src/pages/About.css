@@ -55,12 +55,15 @@
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: var(--space-32);
-  color: var(--text-on-dark);
+  --text-current: #EAE6D8;
+  --muted-current: rgba(234, 230, 216, 0.78);
+  --line-current: rgba(234, 230, 216, 0.14);
+  color: var(--text-current);
 }
 
 .about-facts-card__row {
   padding-block: var(--space-16);
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .about-facts-card__row:first-child {
@@ -75,14 +78,14 @@
 .about-facts-card dt {
   font-size: 14px;
   font-weight: 500;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 .about-facts-card dd {
   margin-top: 4px;
   font-size: 17px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 /* Principles (plain hairline columns on Parchment) */
@@ -208,7 +211,7 @@
 
 .about-cta__sub {
   margin-top: var(--space-16);
-  color: var(--text-muted);
+  color: var(--muted-current);
 }
 
 .about-cta__actions {

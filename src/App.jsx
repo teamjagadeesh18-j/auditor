@@ -25,6 +25,13 @@ const ArticlePage = lazy(() =>
 );
 const Clientele = lazy(() => import('./pages/Clientele').then((m) => ({ default: m.Clientele })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const HeroLab = lazy(() => import('./pages/HeroLab').then((m) => ({ default: m.HeroLab })));
+const HeroPreview = lazy(() =>
+  import('./pages/HeroPreview').then((m) => ({ default: m.HeroPreview }))
+);
+const ContrastGuard = import.meta.env.DEV
+  ? lazy(() => import('./components/ContrastGuard').then((m) => ({ default: m.ContrastGuard })))
+  : () => null;
 const PrivacyPage = lazy(() =>
   import('./pages/LegalPage').then((m) => ({ default: m.PrivacyPage }))
 );
@@ -81,6 +88,8 @@ export default function App() {
             <Route path="/insights/:slug" element={<ArticlePage />} />
             <Route path="/clientele" element={<Clientele />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/hero-lab" element={<HeroLab />} />
+            <Route path="/hero-preview" element={<HeroPreview />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFoundPage />} />
@@ -90,6 +99,11 @@ export default function App() {
       <Footer />
       <FloatingWhatsApp />
       <MobileBar />
+      {import.meta.env.DEV && (
+        <Suspense fallback={null}>
+          <ContrastGuard />
+        </Suspense>
+      )}
     </div>
   );
 }

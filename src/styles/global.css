@@ -20,7 +20,7 @@ html {
 body {
   margin: 0;
   background-color: var(--bg-dark);
-  color: var(--text-on-dark);
+  color: var(--text-current);
   font-family: var(--font-sans);
   font-size: clamp(16px, 0.35vw + 15px, 18px);
   font-weight: 400;
@@ -41,32 +41,33 @@ object {
   max-width: 100%;
 }
 
-p {
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
+:where(h1, h2, h3, h4, h5, h6, dt, th, strong, b) {
+  color: var(--text-current);
+}
+
+:where(p, li, dd, td, span, label, blockquote, figcaption, small) {
   color: inherit;
 }
 
-a {
+:where(p) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+:where(a) {
   color: inherit;
   text-decoration: none;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 
-li,
-dd,
-dt,
-td,
-th,
-blockquote,
-figcaption,
-small {
-  color: inherit;
+:where(li, dd, dt, td, th, blockquote, figcaption, small) {
   overflow-wrap: anywhere;
 }
 
-.muted {
+.muted,
+.section-intro,
+.item-desc {
   color: var(--muted-current);
 }
 
@@ -227,31 +228,32 @@ textarea[aria-invalid='true'] {
 }
 
 .on-dark,
+.on-dark,
 .section-dark {
-  --bg-current: var(--bg-dark);
-  --surface-current: var(--surface-dark);
-  --text-current: var(--text-on-dark);
-  --muted-current: var(--muted-on-dark);
-  --line-current: var(--line-dark);
+  --bg-current: #0C1612;
+  --text-current: #EAE6D8;
+  --muted-current: rgba(234, 230, 216, 0.78);
+  --line-current: rgba(234, 230, 216, 0.14);
+  --surface-current: #16241E;
   --accent-current: var(--sage);
-  background-color: var(--bg-dark);
-  color: var(--text-on-dark);
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
+  background-color: var(--bg-current);
+  color: var(--text-current);
+  border-top: 1px solid var(--line-current);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .on-light,
 .section-light {
-  --bg-current: var(--bg-light);
-  --surface-current: var(--surface-light);
-  --text-current: var(--ink);
-  --muted-current: var(--muted-on-light);
-  --line-current: var(--line-light);
+  --bg-current: #EAE6D8;
+  --text-current: #1A2420;
+  --muted-current: #4D5A53;
+  --line-current: rgba(26, 36, 32, 0.16);
+  --surface-current: #F5F2E9;
   --accent-current: var(--sage-deep);
-  background-color: var(--bg-light);
-  color: var(--ink);
-  border-top: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
+  background-color: var(--bg-current);
+  color: var(--text-current);
+  border-top: 1px solid var(--line-current);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .section-light--soft {
@@ -262,27 +264,27 @@ textarea[aria-invalid='true'] {
 
 /* Self-contained card scopes (never rely on parent section inheritance) */
 .card-dark {
-  --bg-current: var(--bg-dark);
-  --surface-current: var(--surface-dark);
-  --text-current: var(--text-on-dark);
-  --muted-current: var(--muted-on-dark);
-  --line-current: var(--line-dark);
+  --bg-current: #0C1612;
+  --text-current: #EAE6D8;
+  --muted-current: rgba(234, 230, 216, 0.78);
+  --line-current: rgba(234, 230, 216, 0.14);
+  --surface-current: #16241E;
   --accent-current: var(--sage);
-  background-color: var(--surface-dark);
-  border: 1px solid var(--line-dark);
-  color: var(--text-on-dark);
+  background-color: var(--surface-current);
+  border: 1px solid var(--line-current);
+  color: var(--text-current);
 }
 
 .card-light {
-  --bg-current: var(--bg-light);
-  --surface-current: var(--surface-light);
-  --text-current: var(--ink);
-  --muted-current: var(--muted-on-light);
-  --line-current: var(--line-light);
+  --bg-current: #EAE6D8;
+  --text-current: #1A2420;
+  --muted-current: #4D5A53;
+  --line-current: rgba(26, 36, 32, 0.16);
+  --surface-current: #F5F2E9;
   --accent-current: var(--sage-deep);
-  background-color: var(--surface-light);
-  border: 1px solid var(--line-light);
-  color: var(--ink);
+  background-color: var(--surface-current);
+  border: 1px solid var(--line-current);
+  color: var(--text-current);
 }
 
 /* Shared prose styles for Article, Privacy, Terms */
@@ -401,7 +403,7 @@ h3,
   gap: 6px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text-current);
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
   transition:
@@ -414,10 +416,7 @@ h3,
   border-bottom-color: var(--gold);
 }
 
-.section-light .link-underline {
-  color: var(--ink);
-}
-
+.on-light .link-underline:hover,
 .section-light .link-underline:hover {
   color: var(--sage-deep);
   border-bottom-color: var(--sage-deep);
@@ -492,7 +491,7 @@ button:hover .arrow-nudge {
 }
 
 @media (max-width: 767px) {
-  body.has-mobile-bar {
+  body.has-mobile-bar-visible {
     padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
   }
 

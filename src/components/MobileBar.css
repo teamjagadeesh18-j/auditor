@@ -29,6 +29,12 @@
     pointer-events: auto;
   }
 
+  .mobile-bar--light {
+    background-color: var(--ink);
+    border-top-color: rgba(234, 230, 216, 0.16);
+    --text-current: #EAE6D8;
+  }
+
   .mobile-bar--single {
     justify-content: flex-end;
   }
@@ -50,7 +56,7 @@
     padding: 0 4px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-on-dark);
+    color: var(--text-current);
     text-decoration: none;
     white-space: nowrap;
   }

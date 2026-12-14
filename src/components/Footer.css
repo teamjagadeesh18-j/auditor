@@ -25,7 +25,7 @@
 .site-footer__tagline {
   margin-top: var(--space-16);
   font-size: 15px;
-  color: var(--text-muted);
+  color: var(--muted-current);
   max-width: 34ch;
 }
 
@@ -50,7 +50,7 @@
 .site-footer__label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
   margin-bottom: var(--space-16);
 }
 
@@ -67,7 +67,7 @@
   align-items: center;
   min-height: 44px;
   font-size: 15px;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .site-footer__links a:hover,
@@ -85,7 +85,7 @@
 
 .site-footer__direct-note {
   font-size: 15px;
-  color: var(--text-muted);
+  color: var(--muted-current);
   max-width: 32ch;
 }
 
@@ -102,7 +102,7 @@
 .site-footer__disclaimer {
   padding-top: var(--space-24);
   font-size: 14px;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 .site-footer__bottom {
@@ -117,7 +117,7 @@
 .site-footer__copyright,
 .site-footer__legal a {
   font-size: 14px;
-  color: var(--text-faint);
+  color: var(--muted-current);
 }
 
 .site-footer__legal {

@@ -84,7 +84,8 @@
   border-radius: var(--radius-btn);
   border: 1px solid var(--line-dark);
   background-color: var(--surface-dark);
-  color: var(--text-on-dark);
+  --text-current: #EAE6D8;
+  color: var(--text-current);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -142,7 +143,7 @@
   font-style: normal;
   font-size: 22px;
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .article-author-box {
@@ -164,7 +165,9 @@
   border-radius: var(--radius-card);
   background-color: var(--surface-light);
   border: 1px solid var(--line-light);
-  color: var(--ink);
+  --text-current: #1A2420;
+  --muted-current: #4D5A53;
+  color: var(--text-current);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -175,7 +178,7 @@
 .article-cta-box__sub {
   margin-top: 4px;
   font-size: 16px;
-  color: var(--muted-on-light);
+  color: var(--muted-current);
 }
 
 .article-cta-box__actions {

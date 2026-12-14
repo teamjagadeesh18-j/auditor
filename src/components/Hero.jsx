@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 import { content } from '../data/content';
 import { getAssetImage } from '../utils/assetImages';
-import { Button } from './Button';
 import { HeroMarquee } from './HeroMarquee';
 import { IconArrowRight } from './Icons';
 import './Hero.css';
@@ -20,14 +19,14 @@ export function Hero() {
       : undefined;
   const heroAlt = portraitSrc
     ? 'Ganesh, practising auditor and founder of LK Education Academy'
-    : 'Ganesh addressing students from the podium during an accounting training session';
+    : 'Ganesh speaking from the podium during a classroom session';
+  const photoCaption = portraitSrc ? 'Ganesh' : 'Classroom session';
 
-  const replyLine =
-    siteConfig.contact.replyTimeNote.trim() ||
-    'Write to me with your situation and I will tell you plainly how I can help.';
+  const startYear = siteConfig.practiceStartYear;
   const email = siteConfig.contact.email.trim();
   const phone = siteConfig.contact.phone.trim();
   const phoneHref = siteConfig.contact.phoneHref.trim() || (phone ? `tel:${phone}` : '');
+  const hasContactLine = Boolean(email || phone);
 
   const marqueeItems = Array.isArray(content.heroMarquee) ? content.heroMarquee : [];
   const hasMarquee = marqueeItems.length > 0;
@@ -43,65 +42,74 @@ export function Hero() {
   }, [heroSrc]);
 
   return (
-    <>
-      <section
-        id="home-hero"
-        className="home-hero section-dark on-dark"
-        aria-labelledby="home-hero-headline"
-      >
-        <div className="home-hero__grid">
-          <div className="home-hero__left hero-enter">
-            <h1 id="home-hero-headline" className="home-hero__headline">
-              I audit businesses and teach accounting.
-            </h1>
+    <div id="home-hero" className="home-hero-wrap">
+      <section className="home-hero on-light" aria-labelledby="hero-headline">
+        <div className="container home-hero__container">
+          <div className="home-hero__grid">
+            <div className="home-hero__text">
+              {startYear ? (
+                <span className="home-hero__year" aria-hidden="true">
+                  {startYear}
+                </span>
+              ) : null}
 
-            <p className="home-hero__desc">
-              Practising since {siteConfig.practiceStartYear}: statutory audit, tax and GST work,
-              and training at {content.brand.academyName}.
-            </p>
+              <h1 id="hero-headline" className="home-hero__headline hero-anim hero-anim--1">
+                I audit businesses and teach accounting.
+              </h1>
 
-            <div className="home-hero__actions">
-              <Button to="/contact" variant="primary" className="home-hero__btn">
-                Book a consultation
-              </Button>
-              <Link to="/academy" className="home-hero__link">
-                <span>See the Academy</span>
-                <IconArrowRight width={18} height={18} className="home-hero__link-arrow" />
-              </Link>
-            </div>
+              <p className="home-hero__desc hero-anim hero-anim--2">
+                Practising since {startYear}: statutory audit, tax and GST work, and training at LK
+                Education Academy.
+              </p>
 
-            <div className="home-hero__sublines">
-              <p className="home-hero__subline">{replyLine}</p>
-              {(email || phone) && (
-                <p className="home-hero__subline home-hero__direct">
+              <div className="home-hero__actions hero-anim hero-anim--3">
+                <Link to="/contact" className="home-hero__btn">
+                  Book a consultation
+                </Link>
+                <Link to="/academy" className="home-hero__link">
+                  <span>See the Academy</span>
+                  <IconArrowRight width={16} height={16} />
+                </Link>
+              </div>
+
+              {hasContactLine && (
+                <p className="home-hero__contact hero-anim hero-anim--3">
                   {email && <a href={`mailto:${email}`}>{email}</a>}
                   {email && phone && <span aria-hidden="true"> · </span>}
                   {phone && <a href={phoneHref}>{phone}</a>}
                 </p>
               )}
             </div>
-          </div>
 
-          {heroSrc && (
-            <div className="home-hero__media">
-              <img
-                src={heroSrc}
-                srcSet={heroSrcSet}
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 480px"
-                alt={heroAlt}
-                width={1440}
-                height={756}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="home-hero__img"
-              />
-            </div>
-          )}
+            {heroSrc && (
+              <div className="home-hero__media-col">
+                <figure className="home-hero__figure">
+                  <div className={`home-hero__media${portraitSrc ? ' is-portrait' : ''}`}>
+                    <img
+                      src={heroSrc}
+                      srcSet={heroSrcSet}
+                      sizes="(min-width: 1024px) 568px, 100vw"
+                      width={1440}
+                      height={756}
+                      alt={heroAlt}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="home-hero__img"
+                    />
+                  </div>
+                  <figcaption className="home-hero__caption">{photoCaption}</figcaption>
+                </figure>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {hasMarquee && <HeroMarquee items={marqueeItems} />}
-    </>
+      {hasMarquee && (
+        <div className="home-hero__marquee on-light">
+          <HeroMarquee />
+        </div>
+      )}
+    </div>
   );
 }

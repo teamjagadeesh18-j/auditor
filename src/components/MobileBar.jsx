@@ -25,6 +25,7 @@ function IconChat({ width = 16, height = 16 }) {
 export function MobileBar() {
   const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
+  const [onLight, setOnLight] = useState(false);
 
   const { phone, phoneHref, whatsappNumber } = siteConfig.contact;
   const hasPhone = Boolean(phone.trim());
@@ -46,9 +47,7 @@ export function MobileBar() {
   }, [visible]);
 
   useEffect(() => {
-    const heroEl = document.getElementById('home-hero');
-
-    if (!heroEl) {
+    if (pathname !== '/') {
       const id = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(id);
     }
@@ -58,23 +57,69 @@ export function MobileBar() {
       return () => window.cancelAnimationFrame(id);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) {
-          setVisible(!entry.isIntersecting);
-        }
-      },
-      { threshold: 0.05 }
-    );
+    let observer = null;
+    let mutationObserver = null;
 
-    observer.observe(heroEl);
-    return () => observer.disconnect();
+    const attach = (el) => {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) {
+            setVisible(!entry.isIntersecting);
+          }
+        },
+        { threshold: 0, rootMargin: '0px' }
+      );
+      observer.observe(el);
+    };
+
+    const heroEl = document.getElementById('home-hero');
+    if (heroEl) {
+      attach(heroEl);
+      return () => {
+        if (observer) observer.disconnect();
+      };
+    }
+
+    const id = window.requestAnimationFrame(() => setVisible(false));
+    mutationObserver = new MutationObserver(() => {
+      const el = document.getElementById('home-hero');
+      if (el) {
+        attach(el);
+        mutationObserver.disconnect();
+      }
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.cancelAnimationFrame(id);
+      if (observer) observer.disconnect();
+      if (mutationObserver) mutationObserver.disconnect();
+    };
   }, [pathname]);
+
+  useEffect(() => {
+    if (!visible) return undefined;
+
+    const updateTheme = () => {
+      const x = Math.round(window.innerWidth / 2);
+      const y = Math.max(1, window.innerHeight - 64);
+      const el = document.elementFromPoint(x, y);
+      setOnLight(Boolean(el && el.closest('.on-light, .section-light')));
+    };
+
+    const id = window.requestAnimationFrame(updateTheme);
+    window.addEventListener('scroll', updateTheme, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(id);
+      window.removeEventListener('scroll', updateTheme);
+    };
+  }, [visible, pathname]);
 
   return (
     <nav
-      className={`mobile-bar${visible ? ' is-visible' : ''}${!hasActions ? ' mobile-bar--single' : ''}`}
+      className={`mobile-bar${visible ? ' is-visible' : ''}${onLight ? ' mobile-bar--light' : ''}${!hasActions ? ' mobile-bar--single' : ''}`}
       aria-label="Quick mobile actions"
       aria-hidden={!visible}
     >

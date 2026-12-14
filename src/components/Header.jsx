@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { content } from '../data/content';
 import { siteConfig } from '../data/siteConfig';
 import { Button } from './Button';
@@ -16,8 +16,10 @@ const PRIMARY_NAV = [
 ];
 
 export function Header() {
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
   const menuRef = useRef(null);
   const closeBtnRef = useRef(null);
   const toggleBtnRef = useRef(null);
@@ -30,6 +32,55 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      const id = window.requestAnimationFrame(() => setHeroVisible(false));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    let io = null;
+    let mo = null;
+
+    const attach = (heroEl) => {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setHeroVisible(entry.isIntersecting);
+        },
+        { threshold: 0, rootMargin: '0px' }
+      );
+      io.observe(heroEl);
+    };
+
+    const existing = document.getElementById('home-hero');
+    if (existing) {
+      attach(existing);
+    } else {
+      const id = window.requestAnimationFrame(() => setHeroVisible(true));
+      mo = new MutationObserver(() => {
+        const el = document.getElementById('home-hero');
+        if (el) {
+          attach(el);
+          mo.disconnect();
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      return () => {
+        window.cancelAnimationFrame(id);
+        if (io) io.disconnect();
+        if (mo) mo.disconnect();
+      };
+    }
+
+    return () => {
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+    };
+  }, [pathname]);
+
+  const isLightHeader = pathname === '/' && heroVisible;
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -92,16 +143,26 @@ export function Header() {
   ];
 
   return (
-    <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
+    <header
+      className={`site-header${scrolled ? ' site-header--scrolled' : ''}${
+        isLightHeader ? ' site-header--light on-light' : ' on-dark'
+      }`}
+    >
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="Ganesh — Home">
-          <img
-            src={logoMarkSrc}
-            alt=""
-            width={32}
-            height={32}
-            className="site-header__monogram"
-          />
+          {isLightHeader ? (
+            <span className="site-header__mark" aria-hidden="true">
+              G
+            </span>
+          ) : (
+            <img
+              src={logoMarkSrc}
+              alt=""
+              width={32}
+              height={32}
+              className="site-header__monogram"
+            />
+          )}
           <span className="site-header__brand-text">
             <span className="site-header__wordmark">{content.brand.name}</span>
           </span>

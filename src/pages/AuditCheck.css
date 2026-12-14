@@ -104,7 +104,7 @@
 .audit-q-btn.is-yes {
   background-color: var(--sage-deep);
   border-color: var(--sage-deep);
-  color: var(--text-on-dark);
+  color: #EAE6D8;
 }
 
 .audit-q-btn.is-no {
@@ -119,19 +119,21 @@
   border-radius: var(--radius-lg);
   background-color: var(--surface-light);
   border: 1px solid var(--line-light);
-  color: var(--ink);
+  --text-current: #1A2420;
+  --muted-current: #4D5A53;
+  color: var(--text-current);
 }
 
 .audit-result-box__count {
   font-size: 16px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .audit-result-box__hint {
   margin-top: 4px;
   font-size: 15px;
-  color: var(--muted-on-light);
+  color: var(--muted-current);
 }
 
 .audit-result-box__score {

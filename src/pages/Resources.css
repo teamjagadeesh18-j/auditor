@@ -74,7 +74,10 @@
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
   padding: var(--space-32);
-  color: var(--ink);
+  --text-current: #1A2420;
+  --muted-current: #4D5A53;
+  --line-current: rgba(26, 36, 32, 0.16);
+  color: var(--text-current);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -96,23 +99,23 @@
 .pdf-card__cat {
   font-size: 14px;
   font-weight: 500;
-  color: var(--muted-on-light);
+  color: var(--muted-current);
 }
 
 .pdf-card__title {
   margin-top: var(--space-16);
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .pdf-card__desc {
   margin-top: var(--space-8);
   font-size: 16px;
-  color: var(--muted-on-light);
+  color: var(--muted-current);
 }
 
 .pdf-card__foot {
   padding-top: var(--space-16);
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-current);
 }
 
 .ref-lists-grid {

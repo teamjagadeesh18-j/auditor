@@ -3,10 +3,10 @@
   --pm-gap: 12px;
 
   background-color: var(--surface-light);
-  color: var(--muted-on-light);
+  color: var(--muted-current);
   padding-block: var(--section-pad);
-  border-top: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-current);
+  border-bottom: 1px solid var(--line-current);
   overflow: hidden;
 }
 
@@ -15,7 +15,7 @@
 }
 
 .photo-marquee__head .h2-title {
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .photo-marquee__head {

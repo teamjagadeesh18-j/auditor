@@ -204,8 +204,8 @@ export function Home() {
       {/* 1. HERO + CONDITIONAL CREDENTIALS STRIP */}
       <Hero />
 
-      {/* 2. WHO I AUDIT FOR (LIGHT) */}
-      <section className="section-pad section-light home-who" aria-labelledby="home-who-heading">
+      {/* 2. WHO I AUDIT FOR (DARK) */}
+      <section className="section-pad section-dark home-who" aria-labelledby="home-who-heading">
         <div className="container grid-12 home-who__grid">
           <Reveal className="home-who__left">
             <span className="section-label">Clients and learners</span>
@@ -488,7 +488,7 @@ export function Home() {
       {/* 9. AUDIT READINESS SELF-CHECK TEASER (Dark feature card on LIGHT section) */}
       <section className="section-pad section-light home-selfcheck" aria-labelledby="selfcheck-heading">
         <div className="container">
-          <Reveal className="selfcheck-banner">
+          <Reveal className="selfcheck-banner on-dark">
             <div className="selfcheck-banner__copy">
               <span className="section-label">Self-check tool</span>
               <h2 id="selfcheck-heading" className="h2-title">

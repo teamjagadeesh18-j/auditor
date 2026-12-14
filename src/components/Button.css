@@ -52,28 +52,20 @@
 
 /* Secondary: 1px border, fills surface on hover */
 .btn--secondary,
-.btn--outline-white,
-.on-dark .btn--secondary {
+.btn--outline-white {
   background-color: transparent;
-  color: var(--text-on-dark);
-  border-color: var(--line-dark);
+  color: var(--text-current);
+  border-color: var(--line-current);
 }
 
 .btn--secondary:hover,
-.btn--outline-white:hover,
-.on-dark .btn--secondary:hover {
-  background-color: var(--surface-dark);
+.btn--outline-white:hover {
+  background-color: var(--surface-current);
   border-color: var(--gold);
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
-.section-light .btn--secondary {
-  color: var(--ink);
-  border-color: var(--line-light);
-}
-
+.on-light .btn--secondary:hover,
 .section-light .btn--secondary:hover {
-  background-color: var(--surface-light);
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--text-current);
 }

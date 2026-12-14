@@ -1,4 +1,4 @@
-/* 2. WHO I AUDIT FOR (Light) */
+/* 2. WHO I AUDIT FOR */
 .home-who {
   border-top: none;
 }
@@ -14,7 +14,8 @@
 .home-who__sub {
   margin-top: var(--space-16);
   max-width: 36ch;
-  color: var(--muted-on-light);
+  font-size: 18px;
+  color: var(--muted-current);
 }
 
 .home-who__right {
@@ -22,24 +23,25 @@
 }
 
 .who-list {
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-current);
 }
 
 .who-list__item {
   padding-block: var(--space-24);
-  border-bottom: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .who-list__title {
-  font-size: 20px;
+  font-family: var(--font-heading);
+  font-size: 22px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .who-list__detail {
   margin-top: 6px;
-  font-size: 16px;
-  color: var(--muted-on-light);
+  font-size: 17px;
+  color: var(--muted-current);
 }
 
 /* 3. SERVICES OVERVIEW (Dark) */
@@ -97,18 +99,18 @@
   margin-top: var(--space-16);
   font-size: 22px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .service-card-dark__desc {
   margin-top: var(--space-16);
   font-size: 16px;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 .service-card-dark__foot {
   padding-top: var(--space-16);
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line-current);
 }
 
 /* 4. NUMBERS */
@@ -139,9 +141,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--text-current);
   background-color: var(--bg-current);
-  color: var(--ink);
+  color: var(--text-current);
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -164,7 +166,7 @@
 .engagement-step__title {
   font-size: 20px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .engagement-step__detail {
@@ -200,7 +202,7 @@
 .case-card__sector {
   font-size: 14px;
   font-weight: 500;
-  color: var(--sage-deep);
+  color: var(--accent-current);
   margin-bottom: var(--space-16);
 }
 
@@ -234,7 +236,7 @@
 .home-academy__intro {
   margin-top: var(--space-16);
   max-width: 44ch;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 .home-academy__batch {
@@ -242,10 +244,10 @@
   display: inline-block;
   padding: 6px 12px;
   border-radius: var(--radius-btn);
-  background-color: var(--surface-dark);
+  background-color: var(--surface-current);
   border: 1px solid var(--copper);
   font-size: 14px;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .home-academy__actions {
@@ -260,12 +262,12 @@
 }
 
 .academy-audiences {
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line-current);
 }
 
 .academy-audience-card {
   padding-block: var(--space-24);
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .academy-audience-card__top {
@@ -284,13 +286,13 @@
 .academy-audience-card__title {
   font-size: 20px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .academy-audience-card__who {
   margin-top: 6px;
   font-size: 16px;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 /* 8. TESTIMONIALS */
@@ -407,13 +409,13 @@
 }
 
 .selfcheck-banner .h2-title {
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .selfcheck-banner__desc {
   margin-top: var(--space-16);
   max-width: 54ch;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
 }
 
 /* 10. LATEST INSIGHTS */
@@ -463,11 +465,11 @@
 }
 
 .faq-list {
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line-current);
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .faq-item__trigger {
@@ -486,7 +488,7 @@
 .faq-item__title {
   font-size: 18px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text-current);
 }
 
 .faq-item__trigger:hover .faq-item__title {
@@ -517,7 +519,7 @@
 .faq-item__detail {
   padding-bottom: var(--space-24);
   font-size: 16px;
-  color: var(--muted-on-dark);
+  color: var(--muted-current);
   max-width: 58ch;
 }
 
@@ -532,7 +534,7 @@
 
 .home-cta__sub {
   margin-top: var(--space-16);
-  color: var(--muted-on-light);
+  color: var(--muted-current);
   max-width: 52ch;
 }
 
@@ -549,11 +551,11 @@
   gap: var(--space-8);
   font-size: 15px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text-current);
 }
 
 .home-cta__channel:hover {
-  color: var(--sage-deep);
+  color: var(--accent-current);
   text-decoration: underline;
   text-underline-offset: 4px;
 }

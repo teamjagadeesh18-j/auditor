@@ -12,7 +12,7 @@
 
   --ink: #1A2420;
   --text-on-dark: #EAE6D8;
-  --muted-on-dark: rgba(234, 230, 216, 0.72);
+  --muted-on-dark: rgba(234, 230, 216, 0.78);
   --muted-on-light: #4D5A53;
 
   --gold: #D4AF5A;
@@ -24,8 +24,8 @@
   --copper: #C77B4A;
   --copper-hover: #D68A59;
 
-  --line-dark: rgba(234, 230, 216, 0.12);
-  --line-light: rgba(26, 36, 32, 0.14);
+  --line-dark: rgba(234, 230, 216, 0.14);
+  --line-light: rgba(26, 36, 32, 0.16);
   --whatsapp: #25D366;
 
   /* Typography */
@@ -57,12 +57,12 @@
   --duration-fast: 160ms;
   --duration-reveal: 420ms;
 
-  /* Active theme scope defaults (dark); overridden directly on .on-dark / .on-light */
-  --bg-current: var(--bg-dark);
-  --surface-current: var(--surface-dark);
-  --text-current: var(--text-on-dark);
-  --muted-current: var(--muted-on-dark);
-  --line-current: var(--line-dark);
+  /* Active theme scope defaults (dark); overridden on .on-dark / .on-light */
+  --bg-current: #0C1612;
+  --surface-current: #16241E;
+  --text-current: #EAE6D8;
+  --muted-current: rgba(234, 230, 216, 0.78);
+  --line-current: rgba(234, 230, 216, 0.14);
   --accent-current: var(--sage);
   --accent: var(--gold);
   --accent-hover: var(--gold-hover);
