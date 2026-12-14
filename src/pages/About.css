@@ -55,9 +55,9 @@
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: var(--space-32);
-  --text-current: #EAE6D8;
-  --muted-current: rgba(234, 230, 216, 0.78);
-  --line-current: rgba(234, 230, 216, 0.14);
+  --text-current: var(--text-on-dark);
+  --muted-current: var(--muted-on-dark);
+  --line-current: var(--line-dark);
   color: var(--text-current);
 }
 

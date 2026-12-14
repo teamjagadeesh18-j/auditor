@@ -84,7 +84,7 @@
   border-radius: var(--radius-btn);
   border: 1px solid var(--line-dark);
   background-color: var(--surface-dark);
-  --text-current: #EAE6D8;
+  --text-current: var(--text-on-dark);
   color: var(--text-current);
   font-size: 14px;
   font-weight: 500;
@@ -165,8 +165,8 @@
   border-radius: var(--radius-card);
   background-color: var(--surface-light);
   border: 1px solid var(--line-light);
-  --text-current: #1A2420;
-  --muted-current: #4D5A53;
+  --text-current: var(--ink);
+  --muted-current: var(--muted-on-light);
   color: var(--text-current);
   display: flex;
   flex-wrap: wrap;

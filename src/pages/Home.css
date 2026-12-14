@@ -1,29 +1,28 @@
-/* 2. WHO I AUDIT FOR */
+/* 2. WHO I AUDIT FOR (Heading above full-width 2-col generous list) */
 .home-who {
   border-top: none;
 }
 
-.home-who__grid {
-  align-items: start;
-}
-
-.home-who__left {
-  grid-column: 1 / 5;
+.home-who__head {
+  max-width: 58ch;
+  margin-bottom: var(--space-32);
 }
 
 .home-who__sub {
   margin-top: var(--space-16);
-  max-width: 36ch;
+  max-width: 48ch;
   font-size: 18px;
   color: var(--muted-current);
 }
 
-.home-who__right {
-  grid-column: 6 / 13;
-}
-
 .who-list {
   border-top: 1px solid var(--line-current);
+}
+
+.who-list--cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-48);
 }
 
 .who-list__item {
@@ -34,19 +33,25 @@
 .who-list__title {
   font-family: var(--font-heading);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-current);
 }
 
 .who-list__detail {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 17px;
   color: var(--muted-current);
 }
 
-/* 3. SERVICES OVERVIEW (Dark) */
+@media (max-width: 767px) {
+  .who-list--cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. SERVICES OVERVIEW (White with 1px bordered cards) */
 .home-services {
-  background-color: var(--bg-dark);
+  background-color: var(--bg);
   container-type: inline-size;
 }
 
@@ -58,8 +63,8 @@
 }
 
 .service-card-dark {
-  background-color: var(--surface-dark);
-  border: 1px solid var(--line-dark);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: var(--space-32);
   display: flex;
@@ -69,30 +74,22 @@
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.service-card-dark:hover {
-  border-color: var(--gold);
-}
-
-.service-card-dark--sage:hover {
-  border-color: var(--sage);
-}
-
+.service-card-dark:hover,
+.service-card-dark--sage:hover,
 .service-card-dark--copper:hover {
-  border-color: var(--copper);
+  border-color: var(--green);
 }
 
-.service-card-dark__meta {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--gold);
-}
-
-.service-card-dark--sage .service-card-dark__meta {
-  color: var(--sage);
-}
-
+.service-card-dark__meta,
+.service-card-dark--sage .service-card-dark__meta,
 .service-card-dark--copper .service-card-dark__meta {
-  color: var(--copper);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-btn);
+  background-color: var(--green-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .service-card-dark__title {
@@ -492,13 +489,13 @@
 }
 
 .faq-item__trigger:hover .faq-item__title {
-  color: var(--gold);
+  color: var(--accent-current);
 }
 
 .faq-item__icon {
   font-size: 20px;
-  font-weight: 500;
-  color: var(--gold);
+  font-weight: 600;
+  color: var(--accent-current);
   flex-shrink: 0;
 }
 

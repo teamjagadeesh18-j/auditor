@@ -7,7 +7,7 @@ export function PrivacyPage() {
   const email = siteConfig.contact.email.trim();
 
   return (
-    <section className="section-pad legal-page section-dark on-dark">
+    <section className="section-pad legal-page section-light on-light">
       <PageMeta
         title="Privacy Policy"
         description="How Ganesh and LK Education Academy collect, use, and protect information submitted through this website."
@@ -65,7 +65,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <section className="section-pad legal-page section-dark on-dark">
+    <section className="section-pad legal-page section-light on-light">
       <PageMeta
         title="Terms of Service"
         description="Terms governing the use of this website, general compliance notes, and LK Education Academy enquiries."
@@ -117,7 +117,7 @@ export function TermsPage() {
 
 export function NotFoundPage() {
   return (
-    <section className="section-pad legal-page section-dark on-dark">
+    <section className="section-pad legal-page section-light on-light">
       <PageMeta
         title="Page not found"
         description="The requested page could not be found."

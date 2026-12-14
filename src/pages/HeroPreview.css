@@ -327,7 +327,7 @@
 }
 
 .hp-hero--a .hp-para {
-  color: #4d5a53;
+  color: var(--muted-on-light);
 }
 
 .hp-hero--b .hp-para {
@@ -363,7 +363,7 @@
 }
 
 .hp-hero--a .hp-btn-primary:hover {
-  background-color: #2b3a34;
+  background-color: var(--ink-hover);
 }
 
 .hp-hero--b .hp-btn-primary {
@@ -404,7 +404,7 @@
 }
 
 .hp-hero--a .hp-contact-line {
-  color: #4d5a53;
+  color: var(--muted-on-light);
 }
 
 .hp-hero--b .hp-contact-line {
@@ -468,11 +468,11 @@
 }
 
 .hp-hero--a .hp-caption {
-  color: #4d5a53;
+  color: var(--muted-on-light);
 }
 
 .hp-figure--b .hp-caption {
-  color: #4d5a53;
+  color: var(--muted-on-light);
 }
 
 /* Marquee light restyle */

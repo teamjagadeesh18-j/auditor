@@ -118,7 +118,7 @@ export function Insights() {
       />
 
       {/* 1. INTRO (DARK) */}
-      <section className="insights-intro section-dark on-dark" aria-labelledby="insights-banner-title">
+      <section className="insights-intro section-light on-light" aria-labelledby="insights-banner-title">
         <div className="container">
           <div className={hasDeskArt ? 'insights-intro__head-grid' : ''}>
             <div className="insights-intro__copy hero-enter">

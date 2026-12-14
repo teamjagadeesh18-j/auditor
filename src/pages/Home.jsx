@@ -204,10 +204,10 @@ export function Home() {
       {/* 1. HERO + CONDITIONAL CREDENTIALS STRIP */}
       <Hero />
 
-      {/* 2. WHO I AUDIT FOR (DARK) */}
-      <section className="section-pad section-dark home-who" aria-labelledby="home-who-heading">
-        <div className="container grid-12 home-who__grid">
-          <Reveal className="home-who__left">
+      {/* 2. WHO I AUDIT FOR (SAGE TINT — heading above 2-col generous list) */}
+      <section className="section-pad section-sage home-who" aria-labelledby="home-who-heading">
+        <div className="container">
+          <Reveal className="home-who__head">
             <span className="section-label">Clients and learners</span>
             <h2 id="home-who-heading" className="h2-title">
               Who I audit for
@@ -218,25 +218,23 @@ export function Home() {
             </p>
           </Reveal>
 
-          <div className="home-who__right">
-            <ul className="who-list">
-              {content.whoIWorkWith.map((item, idx) => (
-                <Reveal key={item.title} as="li" delay={idx * 0.06} className="who-list__item">
-                  <h3 className="who-list__title">{item.title}</h3>
-                  <p className="who-list__detail">{item.detail}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
+          <ul className="who-list who-list--cols">
+            {content.whoIWorkWith.map((item, idx) => (
+              <Reveal key={item.title} as="li" delay={idx * 0.06} className="who-list__item">
+                <h3 className="who-list__title">{item.title}</h3>
+                <p className="who-list__detail">{item.detail}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* 2B. PHOTO MARQUEE (LIGHT - Parchment) */}
       <PhotoMarquee data={content.photoMarquee} />
 
-      {/* 3. SERVICES OVERVIEW (DARK) */}
+      {/* 3. SERVICES OVERVIEW (WHITE) */}
       <section
-        className="section-pad section-dark home-services"
+        className="section-pad section-light home-services"
         aria-labelledby="home-services-heading"
       >
         <div className="container">
@@ -508,8 +506,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 10. LATEST INSIGHTS (LIGHT) */}
-      <section className="section-pad section-light section-light--soft home-insights" aria-labelledby="home-insights-heading">
+      {/* 10. LATEST INSIGHTS (WHITE) */}
+      <section className="section-pad section-light home-insights" aria-labelledby="home-insights-heading">
         <div className="container">
           <Reveal className="home-insights__head">
             <div>
@@ -536,8 +534,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 11. FAQ ACCORDION (DARK) */}
-      <section className="section-pad section-dark home-faq" aria-labelledby="home-faq-heading">
+      {/* 11. FAQ ACCORDION (LIGHT) */}
+      <section className="section-pad section-light home-faq" aria-labelledby="home-faq-heading">
         <div className="container grid-12">
           <Reveal className="home-faq__left">
             <span className="section-label">Questions</span>
@@ -589,7 +587,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 12. FINAL CTA BAND (LIGHT before dark Footer) */}
+      {/* 12. FINAL CTA BAND (WHITE before skyline + green Footer) */}
       <section className="section-pad section-light home-cta" aria-labelledby="home-cta-heading">
         <Reveal className="container home-cta__inner">
           <div className="home-cta__left">

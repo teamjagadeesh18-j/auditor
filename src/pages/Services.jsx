@@ -41,7 +41,7 @@ export function Services() {
       />
 
       {/* INTRO (DARK) */}
-      <section className="services-intro section-dark on-dark" aria-labelledby="services-page-heading">
+      <section className="services-intro section-light on-light" aria-labelledby="services-page-heading">
         <div className="container hero-enter">
           <span className="hero-label">Services</span>
           <h1 id="services-page-heading" className="h1-title services-intro__title">
@@ -173,7 +173,7 @@ export function Services() {
 
       {/* BOTTOM CTA (LIGHT before Dark Footer) */}
       <section
-        className="section-pad section-light section-light--soft on-light services-cta"
+        className="section-pad section-sage on-sage services-cta"
         aria-labelledby="services-cta-heading"
       >
         <Reveal className="container services-cta__inner">

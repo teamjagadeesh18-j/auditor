@@ -7,7 +7,7 @@
   padding: 0 var(--space-24);
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
   border-radius: var(--radius-btn);
@@ -20,34 +20,34 @@
     border-color var(--duration-fast) var(--ease-out);
 }
 
-/* Primary: solid gold with --on-gold text; hover lightens to #E0BE72 */
+/* Primary: solid amber with --on-amber text */
 .btn--primary,
 .btn--white,
 .on-dark .btn--primary {
-  background-color: var(--gold);
-  color: var(--on-gold);
-  border-color: var(--gold);
+  background-color: var(--amber);
+  color: var(--on-amber);
+  border-color: var(--amber);
 }
 
 .btn--primary:hover,
 .btn--white:hover,
 .on-dark .btn--primary:hover {
-  background-color: var(--gold-hover);
-  border-color: var(--gold-hover);
-  color: var(--on-gold);
+  background-color: var(--amber-hover);
+  border-color: var(--amber-hover);
+  color: var(--on-amber);
 }
 
-/* Copper primary (LK Education Academy only) */
+/* Terracotta primary (LK Education Academy only) */
 .btn--copper {
-  background-color: var(--copper);
-  color: var(--on-gold);
-  border-color: var(--copper);
+  background-color: var(--terracotta);
+  color: var(--on-terracotta);
+  border-color: var(--terracotta);
 }
 
 .btn--copper:hover {
-  background-color: var(--copper-hover);
-  border-color: var(--copper-hover);
-  color: var(--on-gold);
+  background-color: var(--terracotta-hover);
+  border-color: var(--terracotta-hover);
+  color: var(--on-terracotta);
 }
 
 /* Secondary: 1px border, fills surface on hover */
@@ -55,7 +55,14 @@
 .btn--outline-white {
   background-color: transparent;
   color: var(--text-current);
-  border-color: var(--line-current);
+  border-color: var(--line-dark);
+}
+
+.on-light .btn--secondary,
+.section-light .btn--secondary,
+.on-sage .btn--secondary,
+.section-sage .btn--secondary {
+  border-color: var(--ink);
 }
 
 .btn--secondary:hover,

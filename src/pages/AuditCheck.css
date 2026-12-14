@@ -104,7 +104,7 @@
 .audit-q-btn.is-yes {
   background-color: var(--sage-deep);
   border-color: var(--sage-deep);
-  color: #EAE6D8;
+  color: var(--text-on-dark);
 }
 
 .audit-q-btn.is-no {
@@ -119,8 +119,8 @@
   border-radius: var(--radius-lg);
   background-color: var(--surface-light);
   border: 1px solid var(--line-light);
-  --text-current: #1A2420;
-  --muted-current: #4D5A53;
+  --text-current: var(--ink);
+  --muted-current: var(--muted-on-light);
   color: var(--text-current);
 }
 

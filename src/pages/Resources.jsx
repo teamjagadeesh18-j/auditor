@@ -40,7 +40,7 @@ export function Resources() {
       />
 
       {/* INTRO (DARK) */}
-      <section className="resources-intro section-dark on-dark" aria-labelledby="resources-heading">
+      <section className="resources-intro section-light on-light" aria-labelledby="resources-heading">
         <div
           className={`container ${
             hasLibraryArt ? 'resources-intro__grid' : ''

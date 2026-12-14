@@ -74,9 +74,9 @@
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
   padding: var(--space-32);
-  --text-current: #1A2420;
-  --muted-current: #4D5A53;
-  --line-current: rgba(26, 36, 32, 0.16);
+  --text-current: var(--ink);
+  --muted-current: var(--muted-on-light);
+  --line-current: var(--line-light);
   color: var(--text-current);
   display: flex;
   flex-direction: column;

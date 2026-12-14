@@ -120,7 +120,7 @@ export function Contact() {
       />
 
       {/* 1. INTRO (DARK) */}
-      <section className="contact-intro section-dark on-dark" aria-labelledby="contact-page-heading">
+      <section className="contact-intro section-light on-light" aria-labelledby="contact-page-heading">
         <div className="container hero-enter">
           <span className="hero-label">Contact</span>
           <h1 id="contact-page-heading" className="h1-title">

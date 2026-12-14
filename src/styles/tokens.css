@@ -1,43 +1,64 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Breakpoint reference (mobile-first min-width):
      --bp-sm: 480px | --bp-md: 768px | --bp-lg: 1024px | --bp-xl: 1280px | --bp-2xl: 1600px */
 
-  /* Forest Night & Gold Dual System */
-  --bg-dark: #0C1612;
-  --surface-dark: #16241E;
-  --bg-light: #EAE6D8;
-  --surface-light: #F5F2E9;
+  /* Bright White, Forest Green & Amber Palette */
+  --bg: #FFFFFF;
+  --surface: #F6F8F7;
+  --ink: #101A16;
+  --muted: #4A5A52;
 
-  --ink: #1A2420;
-  --text-on-dark: #EAE6D8;
-  --muted-on-dark: rgba(234, 230, 216, 0.78);
-  --muted-on-light: #4D5A53;
+  --green: #17382D;
+  --green-soft: #E6F0EA;
+  --on-green: #F4F1E8;
+  --muted-on-green: rgba(244, 241, 232, 0.80);
 
-  --gold: #D4AF5A;
-  --gold-hover: #E0BE72;
-  --on-gold: #111111;
+  --amber: #E3A72F;
+  --amber-hover: #EDB544;
+  --on-amber: #1A1A14;
 
-  --sage: #8FB5A0;
-  --sage-deep: #2F5D4B;
-  --copper: #C77B4A;
-  --copper-hover: #D68A59;
+  --terracotta: #C8553D;
+  --terracotta-hover: #B44933;
+  --on-terracotta: #FFFFFF;
 
-  --line-dark: rgba(234, 230, 216, 0.14);
-  --line-light: rgba(26, 36, 32, 0.16);
+  --line: rgba(16, 26, 22, 0.10);
+  --line-on-green: rgba(244, 241, 232, 0.18);
+  --focus-ring-green: rgba(23, 56, 45, 0.18);
+  --header-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   --whatsapp: #25D366;
 
-  /* Typography */
-  --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Compatibility aliases (point to core tokens above) */
+  --bg-light: var(--bg);
+  --surface-light: var(--surface);
+  --tint-sage: var(--green-soft);
+  --muted-on-light: var(--muted);
+  --bg-dark: var(--green);
+  --surface-dark: var(--green);
+  --text-on-dark: var(--on-green);
+  --muted-on-dark: var(--muted-on-green);
+  --line-light: var(--line);
+  --line-dark: var(--line-on-green);
+  --sage-deep: var(--green);
+  --sage: var(--on-green);
+  --gold: var(--amber);
+  --gold-hover: var(--amber-hover);
+  --on-gold: var(--on-amber);
+  --copper: var(--terracotta);
+  --copper-hover: var(--terracotta-hover);
 
-  /* Shapes & Borders (flat surfaces + 1px borders, no shadows) */
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shapes & Borders (flat surfaces + 1px borders) */
   --radius-btn: 10px;
   --radius-card: 14px;
   --radius-lg: 20px;
+  --radius-hero: 28px;
 
-  /* Spacing Scale: 8, 16, 24, 32, 48, 64, 96 + Fluid Section Padding */
+  /* Spacing Scale */
   --space-8: 8px;
   --space-16: 16px;
   --space-24: 24px;
@@ -45,7 +66,7 @@
   --space-48: 48px;
   --space-64: 64px;
   --space-96: 96px;
-  --section-pad: clamp(48px, 8vw, 120px);
+  --section-pad: clamp(64px, 7vw, 108px);
 
   /* Mobile-first Layout */
   --container-max: 1200px;
@@ -57,17 +78,17 @@
   --duration-fast: 160ms;
   --duration-reveal: 420ms;
 
-  /* Active theme scope defaults (dark); overridden on .on-dark / .on-light */
-  --bg-current: #0C1612;
-  --surface-current: #16241E;
-  --text-current: #EAE6D8;
-  --muted-current: rgba(234, 230, 216, 0.78);
-  --line-current: rgba(234, 230, 216, 0.14);
-  --accent-current: var(--sage);
-  --accent: var(--gold);
-  --accent-hover: var(--gold-hover);
-  --accent-ink: var(--on-gold);
-  --line-gold: var(--gold);
+  /* Active theme scope defaults (white page) */
+  --bg-current: var(--bg);
+  --surface-current: var(--surface);
+  --text-current: var(--ink);
+  --muted-current: var(--muted);
+  --line-current: var(--line);
+  --accent-current: var(--green);
+  --accent: var(--amber);
+  --accent-hover: var(--amber-hover);
+  --accent-ink: var(--on-amber);
+  --line-gold: var(--amber);
 }
 
 @media (min-width: 480px) {
@@ -92,6 +113,6 @@
 @media (max-height: 500px) and (orientation: landscape) {
   :root {
     --header-height: 56px;
-    --section-pad: clamp(32px, 5vw, 56px);
+    --section-pad: clamp(48px, 5vw, 64px);
   }
 }

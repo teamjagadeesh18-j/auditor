@@ -32,7 +32,7 @@
   .mobile-bar--light {
     background-color: var(--ink);
     border-top-color: rgba(234, 230, 216, 0.16);
-    --text-current: #EAE6D8;
+    --text-current: var(--text-on-dark);
   }
 
   .mobile-bar--single {

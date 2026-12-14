@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { content } from '../data/content';
 import { siteConfig } from '../data/siteConfig';
 import { Button } from './Button';
-import logoMarkSrc from '../assets/art/logo-mark.svg';
 import './Header.css';
 
 const PRIMARY_NAV = [
@@ -15,11 +14,28 @@ const PRIMARY_NAV = [
   { label: 'Insights', to: '/insights' },
 ];
 
+function IconCalendar({ width = 16, height = 16 }) {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </svg>
+  );
+}
+
 export function Header() {
-  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(true);
   const menuRef = useRef(null);
   const closeBtnRef = useRef(null);
   const toggleBtnRef = useRef(null);
@@ -34,61 +50,11 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== '/') {
-      const id = window.requestAnimationFrame(() => setHeroVisible(false));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    let io = null;
-    let mo = null;
-
-    const attach = (heroEl) => {
-      if (io) io.disconnect();
-      io = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (entry) setHeroVisible(entry.isIntersecting);
-        },
-        { threshold: 0, rootMargin: '0px' }
-      );
-      io.observe(heroEl);
-    };
-
-    const existing = document.getElementById('home-hero');
-    if (existing) {
-      attach(existing);
-    } else {
-      const id = window.requestAnimationFrame(() => setHeroVisible(true));
-      mo = new MutationObserver(() => {
-        const el = document.getElementById('home-hero');
-        if (el) {
-          attach(el);
-          mo.disconnect();
-        }
-      });
-      mo.observe(document.body, { childList: true, subtree: true });
-      return () => {
-        window.cancelAnimationFrame(id);
-        if (io) io.disconnect();
-        if (mo) mo.disconnect();
-      };
-    }
-
-    return () => {
-      if (io) io.disconnect();
-      if (mo) mo.disconnect();
-    };
-  }, [pathname]);
-
-  const isLightHeader = pathname === '/' && heroVisible;
-
-  useEffect(() => {
     if (!menuOpen) return undefined;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus the close button inside the overlay
     const raf = requestAnimationFrame(() => {
       closeBtnRef.current?.focus();
     });
@@ -143,26 +109,12 @@ export function Header() {
   ];
 
   return (
-    <header
-      className={`site-header${scrolled ? ' site-header--scrolled' : ''}${
-        isLightHeader ? ' site-header--light on-light' : ' on-dark'
-      }`}
-    >
+    <header className={`site-header on-light${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="Ganesh — Home">
-          {isLightHeader ? (
-            <span className="site-header__mark" aria-hidden="true">
-              G
-            </span>
-          ) : (
-            <img
-              src={logoMarkSrc}
-              alt=""
-              width={32}
-              height={32}
-              className="site-header__monogram"
-            />
-          )}
+          <span className="site-header__mark" aria-hidden="true">
+            G
+          </span>
           <span className="site-header__brand-text">
             <span className="site-header__wordmark">{content.brand.name}</span>
           </span>
@@ -188,7 +140,8 @@ export function Header() {
 
         <div className="site-header__right">
           <Button to="/contact" variant="primary" className="site-header__cta">
-            Book a consultation
+            <IconCalendar width={16} height={16} />
+            <span>Book a consultation</span>
           </Button>
 
           <button
@@ -209,14 +162,14 @@ export function Header() {
         </div>
       </div>
 
-      {/* Full-screen mobile overlay */}
+      {/* Full-screen white mobile overlay */}
       <div
         ref={menuRef}
         id="mobile-navigation"
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
-        className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
+        className={`mobile-menu on-light ${menuOpen ? 'is-open' : ''}`}
         hidden={!menuOpen}
       >
         <div className="container mobile-menu__inner">
@@ -252,8 +205,9 @@ export function Header() {
           </nav>
 
           <div className="mobile-menu__footer">
-            <Button to="/contact" variant="white" onClick={closeMenu}>
-              Book a consultation
+            <Button to="/contact" variant="primary" onClick={closeMenu}>
+              <IconCalendar width={16} height={16} />
+              <span>Book a consultation</span>
             </Button>
           </div>
         </div>

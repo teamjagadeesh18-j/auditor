@@ -119,7 +119,7 @@ export function ArticlePage() {
         <div className="article-progress__bar" style={{ width: `${progress}%` }} />
       </div>
 
-      <header className="article-header section-dark on-dark">
+      <header className="article-header section-sage on-sage">
         <div className="article-shell hero-enter">
           <Link to="/insights" className="article-back">
             &larr; All insights

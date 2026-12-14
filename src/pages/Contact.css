@@ -157,10 +157,10 @@ a.contact-row__value:hover {
   border: 1px solid var(--line-light);
   border-radius: var(--radius-lg);
   padding: 40px;
-  --text-current: #1A2420;
-  --muted-current: #4D5A53;
-  --line-current: rgba(26, 36, 32, 0.16);
-  --surface-current: #EAE6D8;
+  --text-current: var(--ink);
+  --muted-current: var(--muted-on-light);
+  --line-current: var(--line-light);
+  --surface-current: var(--bg-light);
   color: var(--text-current);
 }
 
@@ -203,8 +203,8 @@ a.contact-row__value:hover {
   border-radius: var(--radius-card);
   background-color: var(--bg-light);
   border: 1px solid var(--line-light);
-  --text-current: #1A2420;
-  --muted-current: #4D5A53;
+  --text-current: var(--ink);
+  --muted-current: var(--muted-on-light);
   color: var(--text-current);
   display: flex;
   flex-direction: column;

@@ -69,11 +69,9 @@ input.insights-search__input {
   min-height: 44px;
   padding: 0 var(--space-16);
   border-radius: var(--radius-btn);
-  border: 1px solid var(--line-dark);
-  background-color: var(--surface-dark);
-  --text-current: #EAE6D8;
-  --muted-current: rgba(234, 230, 216, 0.78);
-  color: var(--muted-current);
+  border: 1px solid var(--line);
+  background-color: var(--green-soft);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -85,14 +83,14 @@ input.insights-search__input {
 }
 
 .insights-chip:hover {
-  border-color: var(--gold);
-  color: var(--text-current);
+  border-color: var(--green);
+  color: var(--ink);
 }
 
 .insights-chip.is-selected {
-  background-color: var(--surface-dark);
-  border-color: var(--gold);
-  color: var(--gold);
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--on-green);
 }
 
 /* Grid */
@@ -128,7 +126,7 @@ input.insights-search__input {
   border: 1px solid var(--line-light);
   border-radius: var(--radius-card);
   background-color: var(--surface-light);
-  --text-current: #1A2420;
+  --text-current: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -160,10 +158,10 @@ input.insights-search__input {
 .insights-browse-card {
   padding: var(--space-24);
   border-radius: var(--radius-card);
-  border: 1px solid var(--line-dark);
-  background-color: var(--surface-dark);
-  --text-current: #EAE6D8;
-  --muted-current: rgba(234, 230, 216, 0.78);
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  --text-current: var(--ink);
+  --muted-current: var(--muted);
   color: var(--text-current);
   text-align: left;
   cursor: pointer;
@@ -174,7 +172,7 @@ input.insights-search__input {
 }
 
 .insights-browse-card:hover {
-  border-color: var(--gold);
+  border-color: var(--green);
 }
 
 .insights-browse-card__title {

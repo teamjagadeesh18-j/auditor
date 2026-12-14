@@ -59,7 +59,7 @@ export function AuditCheck() {
         jsonLd={[breadcrumbSchema]}
       />
 
-      <section className="audit-check-intro section-dark on-dark" aria-labelledby="audit-check-heading">
+      <section className="audit-check-intro section-light on-light" aria-labelledby="audit-check-heading">
         <div className="audit-check-shell hero-enter">
           <Link to="/resources" className="audit-check-back">
             &larr; Back to resources

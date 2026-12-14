@@ -94,7 +94,7 @@ export function ContrastGuard() {
         const minRatio = isLarge ? 3.0 : 4.5;
 
         if (ratio < minRatio) {
-          el.style.outline = '2px solid #ef4444';
+          el.style.outline = '2px solid var(--terracotta)';
           failures.push({
             element: el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : ''),
             text: el.textContent.trim().slice(0, 48),

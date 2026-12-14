@@ -60,7 +60,7 @@ export function About() {
       />
 
       {/* 1. PORTRAIT & STORY (DARK) */}
-      <section className="section-pad section-dark on-dark about-intro" aria-labelledby="about-heading">
+      <section className="section-pad section-light on-light about-intro" aria-labelledby="about-heading">
         <div
           className={`container grid-12 about-intro__grid ${
             hasOfficeArt ? 'about-intro__grid--art-left' : ''
@@ -114,7 +114,7 @@ export function About() {
 
       {/* 2. WORKING PRINCIPLES (LIGHT, plain hairline columns) */}
       <section
-        className="section-pad section-light on-light about-principles"
+        className="section-pad section-sage on-sage about-principles"
         aria-labelledby="principles-heading"
       >
         <div className="container">
@@ -138,7 +138,7 @@ export function About() {
 
       {/* 3. TIMELINE (DARK) */}
       {about.timeline.length > 0 && (
-        <section className="section-pad section-dark on-dark about-timeline" aria-labelledby="timeline-heading">
+        <section className="section-pad section-light on-light about-timeline" aria-labelledby="timeline-heading">
           <div
             className={`container ${
               hasTimelineArt ? 'about-timeline__split' : 'grid-12'
@@ -207,7 +207,7 @@ export function About() {
 
       {/* 5. HOW I WORK WITH CLIENTS (LIGHT, plain hairline columns) */}
       <section
-        className="section-pad section-light on-light about-working"
+        className="section-pad section-dark on-dark about-working"
         aria-labelledby="how-clients-heading"
       >
         <div className="container">
@@ -230,7 +230,7 @@ export function About() {
       </section>
 
       {/* 6. CTA BAND (LIGHT soft before Dark Footer) */}
-      <section className="section-pad section-light section-light--soft on-light about-cta" aria-labelledby="about-cta-heading">
+      <section className="section-pad section-light on-light about-cta" aria-labelledby="about-cta-heading">
         <Reveal className="container about-cta__inner">
           <div>
             <h2 id="about-cta-heading" className="h2-title">

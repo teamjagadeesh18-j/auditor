@@ -1,11 +1,11 @@
 .section-image {
   margin: 0;
   width: 100%;
-  aspect-ratio: var(--section-image-ratio, 1 / 1);
-  border-radius: 20px;
-  border: 1px solid var(--line-light);
+  aspect-ratio: var(--section-image-ratio, 4 / 3);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line-current);
   overflow: hidden;
-  background-color: var(--surface-light);
+  background-color: var(--surface-current);
 }
 
 .section-image__img {
@@ -13,23 +13,5 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
-}
-
-.section-image__img--bleed-right {
-  object-position: right center;
-  transform: scale(1.12);
-  transform-origin: right center;
-}
-
-.section-image__img--bleed-left {
-  object-position: left center;
-  transform: scale(1.12);
-  transform-origin: left center;
-}
-
-@media (max-width: 1024px) {
-  .section-image {
-    aspect-ratio: var(--section-image-ratio, 4 / 3);
-  }
+  object-position: center;
 }

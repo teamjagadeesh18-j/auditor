@@ -144,7 +144,7 @@ export function Academy() {
       />
 
       {/* 1. HERO + CONDITIONAL NEXT-BATCH CARD / ILLUSTRATION (DARK) */}
-      <section className="acad-hero section-dark on-dark" aria-labelledby="acad-page-heading">
+      <section className="acad-hero section-light on-light" aria-labelledby="acad-page-heading">
         <div className={`container ${hasHeroRight ? 'grid-12 acad-hero__grid' : ''}`}>
           <div className="acad-hero__left hero-enter">
             <span className="hero-label">LK Education Academy</span>
@@ -341,7 +341,7 @@ export function Academy() {
       )}
 
       {/* 6. ACADEMY FAQ (DARK) */}
-      <section className="section-pad section-dark on-dark acad-faq" aria-labelledby="acad-faq-heading">
+      <section className="section-pad section-light on-light acad-faq" aria-labelledby="acad-faq-heading">
         <div className="container grid-12">
           <Reveal className="acad-faq__left">
             <span className="section-label">Questions</span>
