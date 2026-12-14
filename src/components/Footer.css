@@ -1,6 +1,6 @@
 .site-footer {
   background-color: var(--surface);
-  color: var(--text);
+  color: var(--text-current);
   border-top: 1px solid var(--line-gold);
   padding-top: var(--space-64);
   padding-bottom: var(--space-48);
@@ -11,14 +11,14 @@
   grid-template-columns: 1.4fr 1.2fr 1fr;
   gap: var(--space-48);
   padding-bottom: var(--space-48);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .site-footer__wordmark {
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--text);
+  color: var(--text-current);
   line-height: 1.1;
 }
 
@@ -38,7 +38,7 @@
 .site-footer__socials a {
   font-size: 14px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--text-current);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -90,7 +90,7 @@
 }
 
 .site-footer__direct-note a {
-  color: var(--text);
+  color: var(--text-current);
   text-decoration: underline;
   text-underline-offset: 4px;
 }

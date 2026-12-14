@@ -150,7 +150,7 @@ export function ArticlePage() {
 
       <div ref={bodyRef} className="section-pad section-light on-light article-main">
         <div className="article-shell">
-          <Reveal className="article-body">
+          <Reveal className="article-body prose-body">
             {article.body.map((block, idx) => {
               if (block.type === 'h2') {
                 return <h2 key={idx}>{block.text}</h2>;

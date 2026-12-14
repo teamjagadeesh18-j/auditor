@@ -1,130 +1,104 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 import { content } from '../data/content';
-import { getIllustration } from '../data/illustrations';
 import { getAssetImage } from '../utils/assetImages';
 import { Button } from './Button';
-import { ImageSlot } from './ImageSlot';
-import { SectionImage } from './SectionImage';
 import { HeroMarquee } from './HeroMarquee';
 import './Hero.css';
 
-const PILLARS = [
-  {
-    num: '01',
-    title: 'Audit & Assurance',
-    detail: 'Statutory, tax, and internal control reviews for businesses.',
-  },
-  {
-    num: '02',
-    title: 'GST & Ongoing Compliance',
-    detail: 'Monthly return reconciliations, annual filings, and notice replies.',
-  },
-  {
-    num: '03',
-    title: 'LK Education Academy',
-    detail: 'Practical training for professional students, college learners, and company staff.',
-  },
-];
-
 export function Hero() {
   const portraitSrc = getAssetImage('hero-portrait');
-  const practiceIllus = getIllustration('hero-practice');
-  const preloadSrc = portraitSrc || practiceIllus?.src || '';
+  const fallbackLarge = getAssetImage('hero-bootcamp-lecture-auditorium');
+  const fallbackSmall = getAssetImage('hero-bootcamp-lecture-auditorium-640');
+
+  const heroSrc = portraitSrc || fallbackLarge;
+  const heroSrcSet =
+    !portraitSrc && fallbackSmall && fallbackLarge
+      ? `${fallbackSmall} 640w, ${fallbackLarge} 1440w`
+      : undefined;
+  const heroAlt = portraitSrc
+    ? 'Ganesh, practising auditor and founder of LK Education Academy'
+    : 'Ganesh addressing students from the podium during an accounting training session';
+
+  const replyLine =
+    siteConfig.contact.replyTimeNote.trim() ||
+    'Write to me with your situation and I will tell you plainly how I can help.';
+  const email = siteConfig.contact.email.trim();
+  const phone = siteConfig.contact.phone.trim();
+  const phoneHref = siteConfig.contact.phoneHref.trim() || (phone ? `tel:${phone}` : '');
+
   const marqueeItems = Array.isArray(content.heroMarquee) ? content.heroMarquee : [];
   const hasMarquee = marqueeItems.length > 0;
 
-  const { qualification, membership, location } = siteConfig.credentials;
-  const credentialItems = [qualification, membership, location].filter(
-    (item) => Boolean(item && item.trim())
-  );
-
-  // Preload the active hero visual (photo or illustration) when present
   useEffect(() => {
-    if (!preloadSrc) return undefined;
+    if (!heroSrc) return undefined;
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = preloadSrc;
+    link.href = heroSrc;
     document.head.appendChild(link);
     return () => link.remove();
-  }, [preloadSrc]);
+  }, [heroSrc]);
 
   return (
-    <section className="home-hero section-dark" aria-labelledby="home-hero-headline">
-      <div
-        className={`container grid-12 home-hero__grid ${
-          hasMarquee ? 'home-hero__grid--with-marquee' : ''
-        }`}
-      >
-        <div className="home-hero__left">
-          <div className="hero-enter">
-            <span className="hero-label">Independent Practice &amp; Academy</span>
-            <h1 id="home-hero-headline" className="h1-title home-hero__headline">
-              Audit and tax work you can rely on{' '}
-              <span className="accent-word">since {siteConfig.practiceStartYear}</span>
+    <>
+      <section className="home-hero section-dark on-dark" aria-labelledby="home-hero-headline">
+        <div className="container home-hero__grid">
+          <div className="home-hero__left hero-enter">
+            <h1 id="home-hero-headline" className="home-hero__headline">
+              I audit businesses and teach accounting.
             </h1>
+
+            <p className="home-hero__desc">
+              Practising since {siteConfig.practiceStartYear}: statutory audit, tax and GST work,
+              and training at {content.brand.academyName}.
+            </p>
+
+            <div className="home-hero__actions">
+              <Button to="/contact" variant="primary" className="home-hero__btn">
+                Book a consultation
+              </Button>
+              <Link to="/academy" className="home-hero__link">
+                See the Academy
+              </Link>
+            </div>
+
+            <div className="home-hero__sublines">
+              <p className="home-hero__subline">
+                Statutory audit, tax audit, GST and compliance, internal audit, staff training.
+              </p>
+              <p className="home-hero__subline">{replyLine}</p>
+              {(email || phone) && (
+                <p className="home-hero__subline home-hero__direct">
+                  {email && <a href={`mailto:${email}`}>{email}</a>}
+                  {email && phone && <span aria-hidden="true"> · </span>}
+                  {phone && <a href={phoneHref}>{phone}</a>}
+                </p>
+              )}
+            </div>
           </div>
 
-          <p className="home-hero__desc hero-enter hero-enter--d1">
-            I work with business owners and finance teams on statutory audits, tax reviews, and GST
-            filings. I also run LK Education Academy for accounting students and company staff.
-          </p>
-
-          <div className="home-hero__actions hero-enter hero-enter--d2">
-            <Button to="/contact" variant="primary">
-              Book a consultation
-            </Button>
-            <Button to="/academy" variant="secondary">
-              Explore the Academy
-            </Button>
-          </div>
-        </div>
-
-        <div className="home-hero__right hero-enter hero-enter--d1">
-          {portraitSrc ? (
-            <ImageSlot
-              src={portraitSrc}
-              alt="Ganesh, practising auditor and founder of LK Education Academy"
-              ratio="4 / 5"
-              className="home-hero__photo"
-            />
-          ) : practiceIllus?.src ? (
-            <SectionImage name="hero-practice" bleed="right" eager />
-          ) : (
-            <div className="home-hero__editorial">
-              <div className="home-hero__since">
-                <p className="home-hero__since-label">Practising since</p>
-                <p className="home-hero__since-year">{siteConfig.practiceStartYear}</p>
-              </div>
-              <ol className="home-hero__pillars">
-                {PILLARS.map((item) => (
-                  <li key={item.num} className="home-hero__pillar">
-                    <h2 className="home-hero__pillar-title">{item.title}</h2>
-                    <p className="home-hero__pillar-detail">{item.detail}</p>
-                  </li>
-                ))}
-              </ol>
+          {heroSrc && (
+            <div className="home-hero__media">
+              <img
+                src={heroSrc}
+                srcSet={heroSrcSet}
+                sizes="(max-width: 1023px) 100vw, 480px"
+                alt={heroAlt}
+                width={1440}
+                height={756}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="home-hero__img"
+              />
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {hasMarquee && <HeroMarquee items={marqueeItems} />}
-
-      {credentialItems.length > 0 && (
-        <div className="home-hero__credentials" aria-label="Practice credentials">
-          <div className="container">
-            <ul className="credentials-row">
-              {credentialItems.map((item) => (
-                <li key={item} className="credentials-row__item">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
-    </section>
+    </>
   );
 }

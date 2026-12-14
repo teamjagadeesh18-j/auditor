@@ -1,6 +1,6 @@
 // Automatically discovers any real photos placed in src/assets/images/
 const discoveredImages = import.meta.glob(
-  '../assets/images/*.{jpg,jpeg,png,webp,avif}',
+  '../assets/images/*.webp',
   { eager: true, import: 'default' }
 );
 
@@ -30,7 +30,7 @@ export function getAssetGallery(prefix) {
   return Object.entries(discoveredImages)
     .filter(([path]) => {
       const file = (path.split('/').pop() || '').toLowerCase();
-      return file.startsWith(normalized);
+      return file.startsWith(normalized) && !file.endsWith('-640.webp');
     })
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, url]) => {

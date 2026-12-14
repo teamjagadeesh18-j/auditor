@@ -113,12 +113,12 @@
 
 /* 4. NUMBERS */
 .home-numbers {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 /* 5. HOW AN ENGAGEMENT WORKS */
 .home-engagement {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .engagement-steps {
@@ -140,7 +140,7 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--ink);
-  background-color: var(--white);
+  background-color: var(--bg-current);
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -154,7 +154,7 @@
 .engagement-step__line {
   flex: 1;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-current);
 }
 
 .engagement-step:last-child .engagement-step__line {
@@ -170,12 +170,12 @@
 .engagement-step__detail {
   margin-top: var(--space-8);
   font-size: 15.5px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 /* 6. SELECTED ENGAGEMENTS */
 .home-cases {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .cases-grid {
@@ -186,15 +186,15 @@
 }
 
 .case-card {
-  background-color: var(--scope-surface);
-  border: 1px solid var(--scope-line);
+  background-color: var(--surface-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-card);
   padding: var(--space-32);
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .case-card:hover {
-  border-color: var(--scope-text);
+  border-color: var(--text-current);
 }
 
 .case-card__sector {
@@ -213,13 +213,13 @@
 .case-card__dl dt {
   font-size: 14px;
   font-weight: 500;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 .case-card__dl dd {
   margin-top: 4px;
   font-size: 16px;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 /* 7. ACADEMY BAND (Dark with Copper) */
@@ -295,7 +295,7 @@
 
 /* 8. TESTIMONIALS */
 .home-quotes {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .home-quotes__head {
@@ -315,9 +315,9 @@
   height: 40px;
   padding: 0 var(--space-16);
   border-radius: var(--radius-btn);
-  border: 1px solid var(--scope-line);
-  background-color: var(--scope-bg);
-  color: var(--scope-text);
+  border: 1px solid var(--line-current);
+  background-color: var(--bg-current);
+  color: var(--text-current);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -331,8 +331,8 @@
 
 .quote-stage {
   margin-top: var(--space-32);
-  background-color: var(--scope-bg);
-  border: 1px solid var(--scope-line);
+  background-color: var(--bg-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-lg);
   padding: var(--space-48);
 }
@@ -341,14 +341,14 @@
   font-family: var(--font-heading);
   font-size: clamp(24px, 3vw, 36px);
   line-height: 1.35;
-  color: var(--scope-text);
+  color: var(--text-current);
   max-width: 34ch;
 }
 
 .quote-stage__foot {
   margin-top: var(--space-32);
   padding-top: var(--space-24);
-  border-top: 1px solid var(--scope-line);
+  border-top: 1px solid var(--line-current);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -358,13 +358,13 @@
 .quote-stage__name {
   font-size: 16px;
   font-weight: 600;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .quote-stage__role {
   margin-top: 2px;
   font-size: 14px;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 .quote-stage__controls {
@@ -376,9 +376,9 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-btn);
-  border: 1px solid var(--scope-line);
-  background-color: var(--scope-bg);
-  color: var(--scope-text);
+  border: 1px solid var(--line-current);
+  background-color: var(--bg-current);
+  color: var(--text-current);
   display: inline-flex;
   align-items: center;
   justify-content: center;

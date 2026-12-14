@@ -1,11 +1,11 @@
 .resources-page {
-  background-color: var(--white);
+  background-color: var(--bg-current);
 }
 
 .resources-intro {
   padding-top: var(--space-64);
   padding-bottom: var(--space-48);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .resources-intro__grid {
@@ -28,16 +28,16 @@
   margin-top: var(--space-16);
   max-width: 56ch;
   font-size: 18px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .resources-featured {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .selfcheck-feature-card {
-  background-color: var(--white);
-  border: 1px solid var(--line);
+  background-color: var(--bg-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-lg);
   padding: var(--space-48);
   display: flex;
@@ -55,11 +55,11 @@
 .selfcheck-feature-card__disclaimer {
   margin-top: var(--space-16);
   font-size: 14px;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 .resources-pdfs {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .pdfs-grid {
@@ -128,7 +128,7 @@
 
 .ref-list-plain__items {
   margin-top: var(--space-16);
-  border-top: 1px solid var(--scope-line);
+  border-top: 1px solid var(--line-current);
 }
 
 .ref-list-plain__items li {
@@ -136,9 +136,9 @@
   align-items: flex-start;
   gap: 12px;
   padding-block: 12px;
-  border-bottom: 1px solid var(--scope-line);
+  border-bottom: 1px solid var(--line-current);
   font-size: 16px;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .ref-list-plain__items li::before {

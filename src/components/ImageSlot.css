@@ -1,8 +1,8 @@
 .img-slot {
   position: relative;
   width: 100%;
-  background-color: var(--off-white);
-  border: 1px solid var(--line);
+  background-color: var(--surface-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-card);
   overflow: hidden;
 }

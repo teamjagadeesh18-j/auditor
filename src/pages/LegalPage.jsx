@@ -7,17 +7,17 @@ export function PrivacyPage() {
   const email = siteConfig.contact.email.trim();
 
   return (
-    <section className="section-pad legal-page section-light on-light">
+    <section className="section-pad legal-page section-dark on-dark">
       <PageMeta
         title="Privacy Policy"
         description="How Ganesh and LK Education Academy collect, use, and protect information submitted through this website."
         path="/privacy"
       />
       <div className="legal-shell hero-enter">
-        <span className="section-label">Privacy</span>
+        <span className="hero-label">Privacy</span>
         <h1 className="h1-title">Privacy Policy</h1>
 
-        <div className="legal-body">
+        <div className="legal-body prose-body">
           <p>
             This policy explains how Ganesh’s audit and advisory practice and LK Education Academy
             handle personal information shared through this website.
@@ -26,7 +26,7 @@ export function PrivacyPage() {
           <h2>1. Information you submit</h2>
           <p>
             When you complete an enquiry or newsletter form on this site, we collect only the
-            details you choose to enter—such as your name, email address, phone number, company
+            details you choose to enter, such as your name, email address, phone number, company
             name, and message.
           </p>
 
@@ -65,17 +65,17 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <section className="section-pad legal-page section-light on-light">
+    <section className="section-pad legal-page section-dark on-dark">
       <PageMeta
         title="Terms of Service"
         description="Terms governing the use of this website, general compliance notes, and LK Education Academy enquiries."
         path="/terms"
       />
       <div className="legal-shell hero-enter">
-        <span className="section-label">Terms</span>
+        <span className="hero-label">Terms</span>
         <h1 className="h1-title">Terms of Service</h1>
 
-        <div className="legal-body">
+        <div className="legal-body prose-body">
           <p>
             By accessing this website, you agree to the plain terms set out below regarding general
             information, enquiries, and training programmes.
@@ -85,14 +85,14 @@ export function TermsPage() {
           <p>
             Articles, checklists, and the audit readiness self-check published on this website are
             provided for general awareness only. Tax, GST, and corporate compliance rules change
-            regularly and depend on your specific facts; nothing on this website constitutes a
+            regularly and depend on your specific facts. Nothing on this website constitutes a
             formal audit opinion, tax advice, or legal representation.
           </p>
 
           <h2>2. No engagement formed by website message</h2>
           <p>
             Sending an enquiry through a form, email link, or WhatsApp link does not by itself
-            create an auditor–client engagement. Professional engagements begin only after conflict
+            create an auditor-client engagement. Professional engagements begin only after conflict
             checks, scope confirmation, and a formal written engagement letter.
           </p>
 
@@ -117,18 +117,16 @@ export function TermsPage() {
 
 export function NotFoundPage() {
   return (
-    <section className="section-pad legal-page section-light on-light">
+    <section className="section-pad legal-page section-dark on-dark">
       <PageMeta
         title="Page not found"
         description="The requested page could not be found."
         path="/404"
       />
       <div className="legal-shell hero-enter">
-        <span className="section-label">404</span>
-        <h1 className="h1-title">
-          Page not <span className="accent-word">found.</span>
-        </h1>
-        <p className="legal-notfound-sub">
+        <span className="hero-label">404</span>
+        <h1 className="h1-title">Page not found</h1>
+        <p className="legal-notfound-sub muted">
           The link you followed may be outdated or the page may have moved. Use one of the links
           below to continue.
         </p>

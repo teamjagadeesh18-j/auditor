@@ -1,9 +1,9 @@
 .about-page {
-  background-color: var(--white);
+  background-color: var(--bg-current);
 }
 
 .about-intro {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .about-intro__grid {
@@ -91,25 +91,25 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-32);
-  border-top: 1px solid var(--scope-line);
+  border-top: 1px solid var(--line-current);
   padding-top: var(--space-32);
 }
 
 .principles-plain__title {
   font-size: 24px;
   font-weight: 500;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .principles-plain__detail {
   margin-top: var(--space-8);
   font-size: 16px;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 /* Timeline */
 .about-timeline {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .about-timeline__left {
@@ -136,7 +136,7 @@
 }
 
 .milestone-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-current);
 }
 
 .milestone-row {
@@ -144,7 +144,7 @@
   grid-template-columns: 64px 1fr;
   gap: var(--space-16);
   padding-block: var(--space-24);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .milestone-row__year {
@@ -158,18 +158,18 @@
 .milestone-row__title {
   font-size: 18px;
   font-weight: 600;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .milestone-row__detail {
   margin-top: 4px;
   font-size: 16px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 /* Gallery */
 .about-gallery {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .about-gallery__grid {
@@ -188,13 +188,13 @@
 
 .about-working__item {
   padding-top: var(--space-24);
-  border-top: 1px solid var(--scope-line);
+  border-top: 1px solid var(--line-current);
 }
 
 .about-working__detail {
   margin-top: var(--space-8);
   font-size: 16px;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 /* CTA */

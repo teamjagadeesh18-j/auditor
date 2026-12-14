@@ -1,5 +1,5 @@
 .article-page {
-  background-color: var(--white);
+  background-color: var(--bg-current);
 }
 
 .article-progress {
@@ -29,15 +29,15 @@
 .article-header {
   padding-top: var(--space-48);
   padding-bottom: var(--space-48);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--off-white);
+  border-bottom: 1px solid var(--line-current);
+  background-color: var(--surface-current);
 }
 
 .article-back {
   display: inline-block;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--text-current);
   margin-bottom: var(--space-24);
 }
 
@@ -72,7 +72,7 @@
   align-items: center;
   gap: var(--space-8);
   font-size: 14px;
-  color: var(--muted);
+  color: var(--muted-current);
 }
 
 .article-share-btn {
@@ -92,7 +92,7 @@
 }
 
 .article-share-btn:hover {
-  border-color: var(--scope-text);
+  border-color: var(--text-current);
 }
 
 .article-body {
@@ -104,14 +104,14 @@
 .article-body p {
   font-size: 18px;
   line-height: 1.75;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .article-body h2 {
   margin-top: var(--space-16);
   font-size: 24px;
   font-weight: 600;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .article-body ul {
@@ -125,7 +125,7 @@
 .article-body li {
   font-size: 17px;
   line-height: 1.7;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .article-body li::marker {
@@ -148,13 +148,13 @@
 .article-author-box {
   margin-top: var(--space-48);
   padding-top: var(--space-24);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-current);
   font-size: 15px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .article-author-box strong {
-  color: var(--scope-text);
+  color: var(--text-current);
   font-weight: 600;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .article-related {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-current);
 }
 
 .article-related__heading {

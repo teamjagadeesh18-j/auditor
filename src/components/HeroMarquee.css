@@ -4,7 +4,7 @@
 .hero-marquee {
   --hm-label: var(--text-muted);
   --hm-chip-bg: var(--surface);
-  --hm-chip-border: var(--line);
+  --hm-chip-border: var(--line-current);
   --hm-icon: var(--accent);
   --hm-chip: 40px;
   --hm-font: 16px;
@@ -12,14 +12,19 @@
 
   width: 100%;
   height: 56px;
-  margin-top: 64px;
-  margin-bottom: 72px;
   display: flex;
   align-items: center;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  background-color: var(--bg-dark);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
   outline: none;
+}
+
+.hero-marquee.is-offscreen .hero-marquee__track {
+  animation-play-state: paused;
 }
 
 .hero-marquee:focus-visible {
@@ -33,7 +38,6 @@
   display: flex;
   width: max-content;
   animation: hero-marquee-scroll 40s linear infinite;
-  will-change: transform;
 }
 
 .hero-marquee:hover .hero-marquee__track,

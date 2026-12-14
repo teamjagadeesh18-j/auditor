@@ -57,30 +57,17 @@
   --duration-fast: 160ms;
   --duration-reveal: 420ms;
 
-  /* Default scope (dark) — overridden by .on-dark / .on-light */
-  --scope-bg: var(--bg-dark);
-  --scope-surface: var(--surface-dark);
-  --scope-text: var(--text-on-dark);
-  --scope-muted: var(--muted-on-dark);
-  --scope-line: var(--line-dark);
-  --scope-accent: var(--gold);
-
-  /* Semantic aliases */
-  --bg: var(--scope-bg);
-  --surface: var(--scope-surface);
-  --text: var(--scope-text);
-  --text-muted: var(--scope-muted);
-  --text-faint: var(--scope-muted);
+  /* Active theme scope defaults (dark); overridden directly on .on-dark / .on-light */
+  --bg-current: var(--bg-dark);
+  --surface-current: var(--surface-dark);
+  --text-current: var(--text-on-dark);
+  --muted-current: var(--muted-on-dark);
+  --line-current: var(--line-dark);
+  --accent-current: var(--sage);
   --accent: var(--gold);
   --accent-hover: var(--gold-hover);
   --accent-ink: var(--on-gold);
-  --line: var(--scope-line);
   --line-gold: var(--gold);
-  --white: var(--scope-bg);
-  --off-white: var(--scope-surface);
-  --muted: var(--scope-muted);
-  --card-dark: var(--surface-dark);
-  --shadow-form: none;
 }
 
 @media (min-width: 480px) {

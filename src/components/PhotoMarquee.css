@@ -50,7 +50,10 @@
 .photo-marquee__track {
   display: flex;
   width: max-content;
-  will-change: transform;
+}
+
+.photo-marquee.is-offscreen .photo-marquee__track {
+  animation-play-state: paused;
 }
 
 .photo-marquee__track--left {

@@ -1,18 +1,18 @@
 .showcase-page {
-  background-color: var(--white);
+  background-color: var(--bg-current);
 }
 
 .showcase-intro {
   padding-top: var(--space-64);
   padding-bottom: var(--space-48);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .showcase-intro__sub {
   margin-top: var(--space-16);
   max-width: 56ch;
   font-size: 18px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .showcase-grid {
@@ -22,8 +22,8 @@
 }
 
 .showcase-card {
-  background-color: var(--white);
-  border: 1px solid var(--line);
+  background-color: var(--bg-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-card);
   padding: var(--space-24);
   display: flex;
@@ -43,7 +43,7 @@
 
 .showcase-card__note {
   font-size: 15px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .sectors-grid {
@@ -58,8 +58,8 @@
 }
 
 .sector-box {
-  background-color: var(--white);
-  border: 1px solid var(--line);
+  background-color: var(--bg-current);
+  border: 1px solid var(--line-current);
   border-radius: var(--radius-card);
   padding: var(--space-32);
 }
@@ -67,7 +67,7 @@
 .sector-box__detail {
   margin-top: var(--space-8);
   font-size: 16px;
-  color: var(--text);
+  color: var(--text-current);
 }
 
 .showcase-cta-row {

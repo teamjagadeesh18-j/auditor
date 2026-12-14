@@ -7,7 +7,7 @@
  * renders nothing and <SplitFeature> automatically expands its text layout.
  */
 
-const illustrationModules = import.meta.glob('../assets/illustrations/*.{webp,jpg,jpeg,png}', {
+const illustrationModules = import.meta.glob('../assets/illustrations/*.webp', {
   eager: true,
   import: 'default',
 });
@@ -100,11 +100,8 @@ const ILLUSTRATION_SPECS = [
 ];
 
 function resolveSrc(name) {
-  for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
-    const key = `../assets/illustrations/${name}.${ext}`;
-    if (illustrationModules[key]) return illustrationModules[key];
-  }
-  return null;
+  const key = `../assets/illustrations/${name}.webp`;
+  return illustrationModules[key] || null;
 }
 
 export const ILLUSTRATIONS = Object.fromEntries(
@@ -119,8 +116,8 @@ export const ILLUSTRATIONS = Object.fromEntries(
         alt: spec.alt,
         subject: spec.subject,
         pages: spec.pages,
-        width: 1600,
-        height: 1600,
+        width: 1024,
+        height: 1024,
         exists: Boolean(src),
       },
     ];

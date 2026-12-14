@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { content } from '../data/content';
 import { siteConfig } from '../data/siteConfig';
 import { Button } from './Button';
@@ -18,12 +18,9 @@ const PRIMARY_NAV = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
-  const listRef = useRef(null);
   const menuRef = useRef(null);
   const closeBtnRef = useRef(null);
   const toggleBtnRef = useRef(null);
-  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,27 +30,6 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useLayoutEffect(() => {
-    const updateIndicator = () => {
-      const listEl = listRef.current;
-      if (!listEl) return;
-      const activeEl = listEl.querySelector('.site-header__link--active');
-      if (!activeEl) {
-        setIndicator((prev) => ({ ...prev, width: 0, ready: false }));
-        return;
-      }
-      setIndicator({
-        left: activeEl.offsetLeft,
-        width: activeEl.offsetWidth,
-        ready: true,
-      });
-    };
-
-    updateIndicator();
-    window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
-  }, [location.pathname]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -119,22 +95,20 @@ export function Header() {
     <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="Ganesh — Home">
-          <span
+          <img
+            src={logoMarkSrc}
+            alt=""
+            width={32}
+            height={32}
             className="site-header__monogram"
-            aria-hidden="true"
-            style={{
-              maskImage: `url("${logoMarkSrc}")`,
-              WebkitMaskImage: `url("${logoMarkSrc}")`,
-            }}
           />
           <span className="site-header__brand-text">
             <span className="site-header__wordmark">{content.brand.name}</span>
-            <span className="site-header__tagline">{content.brand.tagline}</span>
           </span>
         </Link>
 
         <nav className="site-header__nav" aria-label="Primary navigation">
-          <ul ref={listRef} className="site-header__list">
+          <ul className="site-header__list">
             {PRIMARY_NAV.map((item) => (
               <li key={item.to}>
                 <NavLink
@@ -148,15 +122,6 @@ export function Header() {
                 </NavLink>
               </li>
             ))}
-            <li
-              className="site-header__indicator"
-              aria-hidden="true"
-              style={{
-                transform: `translateX(${indicator.left}px)`,
-                width: `${indicator.width}px`,
-                opacity: indicator.ready ? 1 : 0,
-              }}
-            />
           </ul>
         </nav>
 

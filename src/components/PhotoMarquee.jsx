@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './Reveal';
 import './PhotoMarquee.css';
 
@@ -11,10 +12,8 @@ function buildHalf(items, minTiles = 8) {
 }
 
 function MarqueeRow({ items, direction = 'left', offset = false }) {
-  // Each half has at least 9 tiles (~3,200px wide) so translateX(-50% <-> 0)
-  // always covers wide desktop viewports with zero gap or jump.
   const firstCopyCount = items.length;
-  const half = buildHalf(items, 9);
+  const half = buildHalf(items, 8);
 
   return (
     <div className="photo-marquee__row">
@@ -24,7 +23,6 @@ function MarqueeRow({ items, direction = 'left', offset = false }) {
             direction === 'right' ? 'photo-marquee__track--right' : 'photo-marquee__track--left'
           }`}
         >
-          {/* First half: primary copy (with alt text) + extra repeats to fill wide viewports */}
           <ul className="photo-marquee__group">
             {half.map((photo, idx) => {
               const isPrimaryCopy = idx < firstCopyCount;
@@ -37,9 +35,9 @@ function MarqueeRow({ items, direction = 'left', offset = false }) {
                   <img
                     src={photo.src}
                     alt={isPrimaryCopy ? photo.alt : ''}
-                    width={photo.width || 1280}
-                    height={photo.height || 672}
-                    loading={idx < 4 ? 'eager' : 'lazy'}
+                    width={photo.width || 640}
+                    height={photo.height || 336}
+                    loading="lazy"
                     decoding="async"
                     className="photo-marquee__img"
                   />
@@ -48,15 +46,14 @@ function MarqueeRow({ items, direction = 'left', offset = false }) {
             })}
           </ul>
 
-          {/* Second identical half for seamless -50% / 0% loop */}
           <ul className="photo-marquee__group photo-marquee__group--clone" aria-hidden="true">
             {half.map((photo, idx) => (
               <li key={`b-${idx}-${photo.src}`} className="photo-marquee__tile">
                 <img
                   src={photo.src}
                   alt=""
-                  width={photo.width || 1280}
-                  height={photo.height || 672}
+                  width={photo.width || 640}
+                  height={photo.height || 336}
                   loading="lazy"
                   decoding="async"
                   className="photo-marquee__img"
@@ -71,6 +68,23 @@ function MarqueeRow({ items, direction = 'left', offset = false }) {
 }
 
 export function PhotoMarquee({ data }) {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   if (!data) return null;
   const rowOne = Array.isArray(data.rowOne) ? data.rowOne.filter((p) => p?.src) : [];
   const rowTwo = Array.isArray(data.rowTwo) ? data.rowTwo.filter((p) => p?.src) : [];
@@ -84,7 +98,8 @@ export function PhotoMarquee({ data }) {
 
   return (
     <section
-      className="photo-marquee on-light"
+      ref={sectionRef}
+      className={`photo-marquee on-light ${inView ? '' : 'is-offscreen'}`.trim()}
       aria-label="Photos from training sessions and practice"
     >
       {showHeading && (

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import './HeroMarquee.css';
 
 const svgProps = {
@@ -92,13 +93,29 @@ function Group({ items, clone = false }) {
 }
 
 export function HeroMarquee({ items }) {
+  const rootRef = useRef(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '80px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   if (!Array.isArray(items) || items.length === 0) return null;
 
-  // Track = two identical halves; each half repeats the list twice so the
-  // track is always wider than the viewport. translateX(-50%) loops seamlessly.
   return (
     <div
-      className="hero-marquee"
+      ref={rootRef}
+      className={`hero-marquee ${inView ? '' : 'is-offscreen'}`.trim()}
       role="region"
       aria-label="Services and training areas"
       tabIndex={0}

@@ -1,5 +1,5 @@
 .audit-check-page {
-  background-color: var(--white);
+  background-color: var(--bg-current);
 }
 
 .audit-check-shell {
@@ -12,15 +12,15 @@
 .audit-check-intro {
   padding-top: var(--space-48);
   padding-bottom: var(--space-48);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--off-white);
+  border-bottom: 1px solid var(--line-current);
+  background-color: var(--surface-current);
 }
 
 .audit-check-back {
   display: inline-block;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--text-current);
   margin-bottom: var(--space-24);
 }
 
@@ -31,18 +31,18 @@
 .audit-check-intro__sub {
   margin-top: var(--space-16);
   font-size: 18px;
-  color: var(--text);
+  color: var(--text-current);
   max-width: 56ch;
 }
 
 .audit-check-disclaimer {
   margin-top: var(--space-16);
   font-size: 14px;
-  color: var(--scope-muted);
+  color: var(--muted-current);
 }
 
 .audit-q-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-current);
 }
 
 .audit-q-row {
@@ -51,7 +51,7 @@
   justify-content: space-between;
   gap: var(--space-24);
   padding-block: var(--space-24);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-current);
 }
 
 .audit-q-row__text {
@@ -71,7 +71,7 @@
 .audit-q-row__question {
   font-size: 17px;
   font-weight: 500;
-  color: var(--scope-text);
+  color: var(--text-current);
 }
 
 .audit-q-row__btns {
@@ -85,9 +85,9 @@
   height: 44px;
   padding: 0 var(--space-16);
   border-radius: var(--radius-btn);
-  border: 1px solid var(--line);
-  background-color: var(--white);
-  color: var(--scope-text);
+  border: 1px solid var(--line-current);
+  background-color: var(--bg-current);
+  color: var(--text-current);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -98,7 +98,7 @@
 }
 
 .audit-q-btn:hover {
-  border-color: var(--scope-text);
+  border-color: var(--text-current);
 }
 
 .audit-q-btn.is-yes {
