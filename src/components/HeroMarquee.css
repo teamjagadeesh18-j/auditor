@@ -1,0 +1,162 @@
+/*
+ * Hero logo-chip marquee styled with Forest Night & Gold variables.
+ */
+.hero-marquee {
+  --hm-label: var(--text-muted);
+  --hm-chip-bg: var(--surface);
+  --hm-chip-border: var(--line);
+  --hm-icon: var(--accent);
+  --hm-chip: 40px;
+  --hm-font: 16px;
+  --hm-gap: 48px;
+
+  width: 100%;
+  height: 56px;
+  margin-top: 64px;
+  margin-bottom: 72px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  outline: none;
+}
+
+.hero-marquee:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hero-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee:hover .hero-marquee__track,
+.hero-marquee:focus-within .hero-marquee__track {
+  animation-play-state: paused;
+}
+
+.hero-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--hm-gap);
+  /* trailing gap so every group (and therefore each half) has equal width */
+  padding-right: var(--hm-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.hero-marquee__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.hero-marquee__chip {
+  width: var(--hm-chip);
+  height: var(--hm-chip);
+  border-radius: 10px;
+  background-color: var(--hm-chip-bg);
+  border: 1px solid var(--hm-chip-border);
+  color: var(--hm-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-marquee__label {
+  font-family: var(--font-sans);
+  font-size: var(--hm-font);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--hm-label);
+  white-space: nowrap;
+}
+
+@keyframes hero-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-marquee {
+    --hm-chip: 36px;
+    --hm-font: 15px;
+    --hm-gap: 36px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-marquee {
+    --hm-chip: 28px;
+    --hm-font: 14px;
+    --hm-gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+
+  .hero-marquee__chip svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Reduced motion: no animation, one static centred set */
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-marquee__track {
+    animation: none;
+    will-change: auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-marquee__group--clone {
+    display: none;
+  }
+
+  .hero-marquee__group {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+    padding-inline: var(--gutter);
+    max-width: var(--container-max);
+  }
+}
+
+/* Reduced motion on phones: two rows cannot hold nine items, so use one
+   static row the visitor can swipe instead of a tall stack */
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .hero-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero-marquee__track {
+    width: max-content;
+    justify-content: flex-start;
+  }
+
+  .hero-marquee__group {
+    flex-wrap: nowrap;
+  }
+}
+

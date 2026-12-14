@@ -1,0 +1,19 @@
+.img-slot {
+  position: relative;
+  width: 100%;
+  background-color: var(--off-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.img-slot--round {
+  border-radius: 50%;
+}
+
+.img-slot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

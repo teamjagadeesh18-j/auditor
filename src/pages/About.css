@@ -1,0 +1,246 @@
+.about-page {
+  background-color: var(--white);
+}
+
+.about-intro {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-intro__grid {
+  align-items: start;
+}
+
+.about-intro__left {
+  grid-column: 1 / 8;
+}
+
+.about-intro__story {
+  margin-top: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 56ch;
+}
+
+.about-intro__actions {
+  margin-top: var(--space-32);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.about-intro__right {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.about-intro__grid--art-left .about-intro__right {
+  grid-column: 1 / 6;
+  grid-row: 1;
+}
+
+.about-intro__grid--art-left .about-intro__left {
+  grid-column: 6 / 13;
+  grid-row: 1;
+}
+
+.about-intro__photo {
+  border-radius: var(--radius-card);
+}
+
+.about-facts-card {
+  background-color: var(--surface-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  color: var(--text-on-dark);
+}
+
+.about-facts-card__row {
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.about-facts-card__row:first-child {
+  padding-top: 0;
+}
+
+.about-facts-card__row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.about-facts-card dt {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-on-dark);
+}
+
+.about-facts-card dd {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-on-dark);
+}
+
+/* Principles (plain hairline columns on Parchment) */
+.principles-plain {
+  margin-top: var(--space-32);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-32);
+  border-top: 1px solid var(--scope-line);
+  padding-top: var(--space-32);
+}
+
+.principles-plain__title {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--scope-text);
+}
+
+.principles-plain__detail {
+  margin-top: var(--space-8);
+  font-size: 16px;
+  color: var(--scope-muted);
+}
+
+/* Timeline */
+.about-timeline {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-timeline__left {
+  grid-column: 1 / 5;
+}
+
+.about-timeline__right {
+  grid-column: 6 / 13;
+}
+
+.about-timeline__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-64);
+  align-items: start;
+}
+
+.about-timeline__list-inline {
+  margin-top: var(--space-24);
+}
+
+.about-timeline__media {
+  min-width: 0;
+}
+
+.milestone-list {
+  border-top: 1px solid var(--line);
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--space-16);
+  padding-block: var(--space-24);
+  border-bottom: 1px solid var(--line);
+}
+
+.milestone-row__year {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.milestone-row__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--scope-text);
+}
+
+.milestone-row__detail {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+/* Gallery */
+.about-gallery {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+/* How I Work With Clients (plain hairline columns) */
+.about-working__grid {
+  margin-top: var(--space-32);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-32);
+}
+
+.about-working__item {
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--scope-line);
+}
+
+.about-working__detail {
+  margin-top: var(--space-8);
+  font-size: 16px;
+  color: var(--scope-muted);
+}
+
+/* CTA */
+.about-cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+}
+
+.about-cta__sub {
+  margin-top: var(--space-16);
+  color: var(--text-muted);
+}
+
+.about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+@media (max-width: 900px) {
+  .about-intro__left,
+  .about-intro__right,
+  .about-intro__grid--art-left .about-intro__left,
+  .about-intro__grid--art-left .about-intro__right,
+  .about-timeline__left,
+  .about-timeline__right {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .about-intro__grid--art-left .about-intro__right,
+  .about-timeline__media {
+    order: -1;
+  }
+
+  .about-timeline__split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .principles-plain,
+  .about-gallery__grid,
+  .about-working__grid {
+    grid-template-columns: 1fr;
+  }
+}

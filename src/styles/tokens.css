@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+
+  /* Breakpoint reference (mobile-first min-width):
+     --bp-sm: 480px | --bp-md: 768px | --bp-lg: 1024px | --bp-xl: 1280px | --bp-2xl: 1600px */
+
+  /* Forest Night & Gold Dual System */
+  --bg-dark: #0C1612;
+  --surface-dark: #16241E;
+  --bg-light: #EAE6D8;
+  --surface-light: #F5F2E9;
+
+  --ink: #1A2420;
+  --text-on-dark: #EAE6D8;
+  --muted-on-dark: rgba(234, 230, 216, 0.72);
+  --muted-on-light: #4D5A53;
+
+  --gold: #D4AF5A;
+  --gold-hover: #E0BE72;
+  --on-gold: #111111;
+
+  --sage: #8FB5A0;
+  --sage-deep: #2F5D4B;
+  --copper: #C77B4A;
+  --copper-hover: #D68A59;
+
+  --line-dark: rgba(234, 230, 216, 0.12);
+  --line-light: rgba(26, 36, 32, 0.14);
+  --whatsapp: #25D366;
+
+  /* Typography */
+  --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shapes & Borders (flat surfaces + 1px borders, no shadows) */
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-lg: 20px;
+
+  /* Spacing Scale: 8, 16, 24, 32, 48, 64, 96 + Fluid Section Padding */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --section-pad: clamp(48px, 8vw, 120px);
+
+  /* Mobile-first Layout */
+  --container-max: 1200px;
+  --gutter: 16px;
+  --header-height: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-reveal: 420ms;
+
+  /* Default scope (dark) — overridden by .on-dark / .on-light */
+  --scope-bg: var(--bg-dark);
+  --scope-surface: var(--surface-dark);
+  --scope-text: var(--text-on-dark);
+  --scope-muted: var(--muted-on-dark);
+  --scope-line: var(--line-dark);
+  --scope-accent: var(--gold);
+
+  /* Semantic aliases */
+  --bg: var(--scope-bg);
+  --surface: var(--scope-surface);
+  --text: var(--scope-text);
+  --text-muted: var(--scope-muted);
+  --text-faint: var(--scope-muted);
+  --accent: var(--gold);
+  --accent-hover: var(--gold-hover);
+  --accent-ink: var(--on-gold);
+  --line: var(--scope-line);
+  --line-gold: var(--gold);
+  --white: var(--scope-bg);
+  --off-white: var(--scope-surface);
+  --muted: var(--scope-muted);
+  --card-dark: var(--surface-dark);
+  --shadow-form: none;
+}
+
+@media (min-width: 480px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --header-height: 72px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1320px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: 56px;
+    --section-pad: clamp(32px, 5vw, 56px);
+  }
+}

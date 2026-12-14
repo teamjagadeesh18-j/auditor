@@ -1,0 +1,79 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 48px;
+  padding: 0 var(--space-24);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+/* Primary: solid gold with --on-gold text; hover lightens to #E0BE72 */
+.btn--primary,
+.btn--white,
+.on-dark .btn--primary {
+  background-color: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+}
+
+.btn--primary:hover,
+.btn--white:hover,
+.on-dark .btn--primary:hover {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: var(--on-gold);
+}
+
+/* Copper primary (LK Education Academy only) */
+.btn--copper {
+  background-color: var(--copper);
+  color: var(--on-gold);
+  border-color: var(--copper);
+}
+
+.btn--copper:hover {
+  background-color: var(--copper-hover);
+  border-color: var(--copper-hover);
+  color: var(--on-gold);
+}
+
+/* Secondary: 1px border, fills surface on hover */
+.btn--secondary,
+.btn--outline-white,
+.on-dark .btn--secondary {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border-color: var(--line-dark);
+}
+
+.btn--secondary:hover,
+.btn--outline-white:hover,
+.on-dark .btn--secondary:hover {
+  background-color: var(--surface-dark);
+  border-color: var(--gold);
+  color: var(--text-on-dark);
+}
+
+.section-light .btn--secondary {
+  color: var(--ink);
+  border-color: var(--line-light);
+}
+
+.section-light .btn--secondary:hover {
+  background-color: var(--surface-light);
+  border-color: var(--ink);
+  color: var(--ink);
+}

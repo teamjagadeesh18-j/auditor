@@ -1,0 +1,320 @@
+.academy-page {
+  background-color: var(--white);
+}
+
+.acad-hero {
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-64);
+  border-bottom: 1px solid var(--line);
+}
+
+.acad-hero__grid {
+  align-items: start;
+}
+
+.acad-hero__left {
+  grid-column: 1 / 8;
+}
+
+.acad-hero__title {
+  max-width: 18ch;
+}
+
+.acad-hero__sub {
+  margin-top: var(--space-24);
+  max-width: 54ch;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.acad-hero__actions {
+  margin-top: var(--space-32);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.acad-hero__right {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.acad-batch-card {
+  background-color: var(--surface-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.acad-batch-card__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--copper);
+}
+
+.acad-batch-card__date {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-on-dark);
+}
+
+.acad-batch-card__note {
+  font-size: 15px;
+  color: var(--muted-on-dark);
+}
+
+/* Three Track Sections (Alternating bands, plain hairline lists) */
+.acad-track-band {
+  scroll-margin-top: 96px;
+}
+
+.acad-track-section {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-48);
+  align-items: start;
+}
+
+.acad-track-section--has-art {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-64);
+}
+
+.acad-track-section--img-left .acad-track-section__art {
+  order: -1;
+}
+
+.acad-track-section__art {
+  min-width: 0;
+}
+
+.acad-track-inline-meta {
+  margin-top: var(--space-16);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--copper);
+}
+
+.on-light .acad-track-inline-meta {
+  color: var(--sage-deep);
+}
+
+.acad-track-section__who {
+  margin-top: var(--space-16);
+  font-size: 17px;
+  color: var(--scope-muted);
+}
+
+.acad-track-section__cta {
+  margin-top: var(--space-32);
+}
+
+.acad-track-section__topics-plain {
+  margin-top: var(--space-24);
+}
+
+.acad-track-section__right-plain {
+  min-width: 0;
+}
+
+.acad-track-section__subhead {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--scope-muted);
+  margin-bottom: var(--space-16);
+}
+
+.acad-topics-list {
+  border-top: 1px solid var(--scope-line);
+}
+
+.acad-topics-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--scope-line);
+  font-size: 16px;
+  color: var(--scope-text);
+}
+
+.acad-topics-list__item::before {
+  content: '';
+  width: 12px;
+  height: 1.5px;
+  background-color: var(--copper);
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.on-light .acad-topics-list__item::before {
+  background-color: var(--sage-deep);
+}
+
+/* Faculty, Stories, Gallery */
+.acad-faculty,
+.acad-stories,
+.acad-gallery {
+  border-top: 1px solid var(--line);
+}
+
+.acad-faculty__grid,
+.acad-stories__grid,
+.acad-gallery__grid {
+  margin-top: var(--space-32);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-24);
+}
+
+.acad-card {
+  background-color: var(--scope-surface);
+  border: 1px solid var(--scope-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-32);
+  color: var(--scope-text);
+}
+
+.acad-card__desc {
+  margin-top: var(--space-8);
+  font-size: 16px;
+  color: var(--scope-muted);
+}
+
+.acad-faculty__photo {
+  margin-bottom: var(--space-16);
+}
+
+.acad-faculty__exp {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--copper);
+  margin-bottom: var(--space-8);
+}
+
+.acad-faculty__role {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.acad-story__quote {
+  font-size: 17px;
+  color: var(--scope-text);
+  margin-bottom: var(--space-16);
+}
+
+.acad-story__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--scope-text);
+}
+
+/* FAQ */
+.acad-faq {
+  border-top: 1px solid var(--line);
+}
+
+.acad-faq__left {
+  grid-column: 1 / 5;
+}
+
+.acad-faq__right {
+  grid-column: 6 / 13;
+}
+
+/* Enquiry */
+.acad-enquiry {
+  scroll-margin-top: 84px;
+  border-top: 1px solid var(--line);
+}
+
+.acad-enquiry__grid {
+  align-items: start;
+}
+
+.acad-enquiry__left {
+  grid-column: 1 / 6;
+}
+
+.acad-enquiry__desc {
+  margin-top: var(--space-16);
+  max-width: 42ch;
+}
+
+.acad-enquiry__right {
+  grid-column: 6 / 13;
+}
+
+.acad-form-card {
+  background-color: var(--scope-surface);
+  border: 1px solid var(--scope-line);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+
+.acad-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.acad-form__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.acad-form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+@media (max-width: 900px) {
+  .acad-hero__left,
+  .acad-hero__right,
+  .acad-faq__left,
+  .acad-faq__right,
+  .acad-enquiry__left,
+  .acad-enquiry__right {
+    grid-column: 1 / -1;
+  }
+
+  .acad-track-section,
+  .acad-track-section--has-art,
+  .acad-faculty__grid,
+  .acad-stories__grid,
+  .acad-gallery__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+
+  .acad-track-section__art {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .acad-form-card {
+    padding: var(--space-24);
+  }
+
+  .acad-form__pair {
+    grid-template-columns: 1fr;
+  }
+
+  .acad-form__submit {
+    width: 100%;
+  }
+}
