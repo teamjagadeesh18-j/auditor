@@ -5,6 +5,7 @@ import { content } from '../data/content';
 import { getAssetImage } from '../utils/assetImages';
 import { Button } from './Button';
 import { HeroMarquee } from './HeroMarquee';
+import { IconArrowRight } from './Icons';
 import './Hero.css';
 
 export function Hero() {
@@ -43,8 +44,12 @@ export function Hero() {
 
   return (
     <>
-      <section className="home-hero section-dark on-dark" aria-labelledby="home-hero-headline">
-        <div className="container home-hero__grid">
+      <section
+        id="home-hero"
+        className="home-hero section-dark on-dark"
+        aria-labelledby="home-hero-headline"
+      >
+        <div className="home-hero__grid">
           <div className="home-hero__left hero-enter">
             <h1 id="home-hero-headline" className="home-hero__headline">
               I audit businesses and teach accounting.
@@ -60,14 +65,12 @@ export function Hero() {
                 Book a consultation
               </Button>
               <Link to="/academy" className="home-hero__link">
-                See the Academy
+                <span>See the Academy</span>
+                <IconArrowRight width={18} height={18} className="home-hero__link-arrow" />
               </Link>
             </div>
 
             <div className="home-hero__sublines">
-              <p className="home-hero__subline">
-                Statutory audit, tax audit, GST and compliance, internal audit, staff training.
-              </p>
               <p className="home-hero__subline">{replyLine}</p>
               {(email || phone) && (
                 <p className="home-hero__subline home-hero__direct">
@@ -84,7 +87,7 @@ export function Hero() {
               <img
                 src={heroSrc}
                 srcSet={heroSrcSet}
-                sizes="(max-width: 1023px) 100vw, 480px"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 480px"
                 alt={heroAlt}
                 width={1440}
                 height={756}

@@ -103,7 +103,7 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  background-color: var(--surface-dark);
+  background-color: transparent;
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-btn);
   cursor: pointer;

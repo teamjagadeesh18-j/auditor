@@ -1,13 +1,35 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 import { IconPhone } from './Icons';
 import './MobileBar.css';
 
+function IconChat({ width = 16, height = 16 }) {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
 export function MobileBar() {
+  const { pathname } = useLocation();
+  const [visible, setVisible] = useState(false);
+
   const { phone, phoneHref, whatsappNumber } = siteConfig.contact;
   const hasPhone = Boolean(phone.trim());
   const hasWa = Boolean(whatsappNumber.trim());
+  const hasActions = hasPhone || hasWa;
 
   useEffect(() => {
     document.body.classList.add('has-mobile-bar');
@@ -16,33 +38,81 @@ export function MobileBar() {
     };
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle('has-mobile-bar-visible', visible);
+    return () => {
+      document.body.classList.remove('has-mobile-bar-visible');
+    };
+  }, [visible]);
+
+  useEffect(() => {
+    const heroEl = document.getElementById('home-hero');
+
+    if (!heroEl) {
+      const id = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      const id = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setVisible(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
-    <nav className="mobile-bar" aria-label="Quick mobile actions">
-      {hasPhone && (
-        <a
-          href={phoneHref || `tel:${phone}`}
-          className="mobile-bar__item"
-        >
-          <IconPhone width={18} height={18} />
-          <span>Call</span>
-        </a>
+    <nav
+      className={`mobile-bar${visible ? ' is-visible' : ''}${!hasActions ? ' mobile-bar--single' : ''}`}
+      aria-label="Quick mobile actions"
+      aria-hidden={!visible}
+    >
+      {hasActions && (
+        <div className="mobile-bar__actions">
+          {hasPhone && (
+            <a
+              href={phoneHref || `tel:${phone}`}
+              className="mobile-bar__action"
+              tabIndex={visible ? undefined : -1}
+            >
+              <IconPhone width={16} height={16} />
+              <span>Call</span>
+            </a>
+          )}
+
+          {hasWa && (
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-bar__action"
+              tabIndex={visible ? undefined : -1}
+            >
+              <IconChat width={16} height={16} />
+              <span>WhatsApp</span>
+            </a>
+          )}
+        </div>
       )}
 
-      {hasWa && (
-        <a
-          href={`https://wa.me/${whatsappNumber}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mobile-bar__item"
-        >
-          <span>WhatsApp</span>
-        </a>
-      )}
-
-      <Link to="/contact" className="mobile-bar__item mobile-bar__item--primary">
-        Book consultation
+      <Link
+        to="/contact"
+        className="mobile-bar__book"
+        tabIndex={visible ? undefined : -1}
+      >
+        Book
       </Link>
     </nav>
   );
 }
-

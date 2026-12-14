@@ -491,9 +491,13 @@ button:hover .arrow-nudge {
   color: var(--muted-current);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   body.has-mobile-bar {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-mobile-bar-visible .floating-wa {
+    display: none;
   }
 }
 
